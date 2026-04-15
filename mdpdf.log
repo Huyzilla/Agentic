@@ -1,0 +1,1515 @@
+    INFO: 2026-04-15 17:21:51,297:               log.py:   20: Logging to C:\Users\xiaoxin\Downloads\agent\mdpdf.log
+   DEBUG: 2026-04-15 17:21:51,297:               cli.py:  103: ARCHITECTURE.md
+    INFO: 2026-04-15 17:21:51,410:         converter.py:   14: ARCHITECTURE.md
+   DEBUG: 2026-04-15 17:21:51,442:      pdf_renderer.py:  470: printSegment: Kiến Trúc Hệ Thống MirrorLife — Chi Tiết
+   DEBUG: 2026-04-15 17:21:51,458:      pdf_renderer.py:  470: printSegment: Tài liệu này giải thích chi tiết kiến trúc hệ thống, từ ý tưởng lấy cảm hứng
+   DEBUG: 2026-04-15 17:21:51,489:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,491:      pdf_renderer.py:  470: printSegment: từ 5 paper nghiên cứu cho đến cách triển khai cụ thể trong từng module.
+   DEBUG: 2026-04-15 17:21:51,509:      pdf_renderer.py:  470: printSegment: 1. Nền tảng lý thuyết — 5 Paper
+   DEBUG: 2026-04-15 17:21:51,513:      pdf_renderer.py:  470: printSegment: 1.1 ReWOO — Reasoning Without Observation (Xu et al., 2023)
+   DEBUG: 2026-04-15 17:21:51,515:      pdf_renderer.py:  470: printSegment: Ý tưởng gốc
+   DEBUG: 2026-04-15 17:21:51,535:      pdf_renderer.py:  470: printSegment: : Tách biệt hoàn toàn giai đoạn lập kế hoạch (Plan), thu thập
+   DEBUG: 2026-04-15 17:21:51,537:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,539:      pdf_renderer.py:  470: printSegment: dữ liệu (Observe), và suy luận (Reason). Thay vì interleave
+   DEBUG: 2026-04-15 17:21:51,563:      pdf_renderer.py:  470: printSegment: observation–reasoning
+   DEBUG: 2026-04-15 17:21:51,580:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,580:      pdf_renderer.py:  470: printSegment: như ReAct, ReWOO tạo toàn bộ plan trước, sau đó thực thi song song.
+   DEBUG: 2026-04-15 17:21:51,582:      pdf_renderer.py:  470: printSegment: Áp dụng trong hệ thống
+   DEBUG: 2026-04-15 17:21:51,591:      pdf_renderer.py:  470: printSegment: : Pipeline 10 bước được thiết kế theo đúng triết lý này.
+   DEBUG: 2026-04-15 17:21:51,591:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,591:      pdf_renderer.py:  470: printSegment: Mỗi bước có input/output rõ ràng, không có vòng lặp lồng nhau:
+   DEBUG: 2026-04-15 17:21:51,591:      pdf_renderer.py:  470: printSegment: OBSERVE → PROFILE → REASON → REMEMBER → SCORE → VERIFY-D → SELECT → VERIFY-L →
+   DEBUG: 2026-04-15 17:21:51,609:      pdf_renderer.py:  470: printSegment: MERGE → OUTPUT
+   DEBUG: 2026-04-15 17:21:51,609:      pdf_renderer.py:  470: printSegment: | Bước | ReWOO analogy | Module | Mô tả |
+   DEBUG: 2026-04-15 17:21:51,609:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,609:      pdf_renderer.py:  470: printSegment: |------|---------------|--------|-------|
+   DEBUG: 2026-04-15 17:21:51,609:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,609:      pdf_renderer.py:  470: printSegment: | 1. OBSERVE | Plan + Observe | 
+   DEBUG: 2026-04-15 17:21:51,609:      pdf_renderer.py:  470: printSegment: data/loaders.py
+   DEBUG: 2026-04-15 17:21:51,609:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:51,609:      pdf_renderer.py:  470: printSegment: data/joiner.py
+   DEBUG: 2026-04-15 17:21:51,623:      pdf_renderer.py:  470: printSegment:  | Thu thập toàn bộ dữ liệu |
+   DEBUG: 2026-04-15 17:21:51,624:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,625:      pdf_renderer.py:  470: printSegment: | 2. PROFILE | Observe (enrichment) | 
+   DEBUG: 2026-04-15 17:21:51,626:      pdf_renderer.py:  470: printSegment: llm/persona_extractor.py
+   DEBUG: 2026-04-15 17:21:51,626:      pdf_renderer.py:  470: printSegment:  | Phân tích persona |
+   DEBUG: 2026-04-15 17:21:51,627:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,628:      pdf_renderer.py:  470: printSegment: | 3. REASON | Reason | 
+   DEBUG: 2026-04-15 17:21:51,629:      pdf_renderer.py:  470: printSegment: features/*.py
+   DEBUG: 2026-04-15 17:21:51,629:      pdf_renderer.py:  470: printSegment:  | Tính 43+
+   DEBUG: 2026-04-15 17:21:51,630:      pdf_renderer.py:  470: printSegment: features |
+   DEBUG: 2026-04-15 17:21:51,631:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,631:      pdf_renderer.py:  470: printSegment: | 4. REMEMBER | Working memory | 
+   DEBUG: 2026-04-15 17:21:51,632:      pdf_renderer.py:  470: printSegment: memory/citizen_memory.py
+   DEBUG: 2026-04-15 17:21:51,633:      pdf_renderer.py:  470: printSegment:  | Lưu trạng thái dọc |
+   DEBUG: 2026-04-15 17:21:51,634:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,634:      pdf_renderer.py:  470: printSegment: | 5. SCORE |
+   DEBUG: 2026-04-15 17:21:51,635:      pdf_renderer.py:  470: printSegment: Reason (synthesis) | 
+   DEBUG: 2026-04-15 17:21:51,637:      pdf_renderer.py:  470: printSegment: risk/scorer.py
+   DEBUG: 2026-04-15 17:21:51,639:      pdf_renderer.py:  470: printSegment:  | Scoring đa lớp |
+   DEBUG: 2026-04-15 17:21:51,640:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,641:      pdf_renderer.py:  470: printSegment: | 6. VERIFY-D | Verify | 
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: verification/verifier.py
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: 
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: | Kiểm tra nhất quán |
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: | 7. SELECT | Selection | 
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: verification/borderline_selector.py
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment:  | Chọn ca mơ hồ |
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: | 8.
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: VERIFY-L | External tool call | 
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: verification/llm_verifier.py
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment:  | LLM xác nhận |
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: | 9. MERGE | Synthesize | 
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment: verification/llm_verifier.py
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment:  | Gộp quyết định |
+   DEBUG: 2026-04-15 17:21:51,642:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,657:      pdf_renderer.py:  470: printSegment: | 10. OUTPUT | Output | 
+   DEBUG: 2026-04-15 17:21:51,658:      pdf_renderer.py:  470: printSegment: pipelines/run_phase2.py
+   DEBUG: 2026-04-15 17:21:51,658:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:51,658:      pdf_renderer.py:  470: printSegment: Ghi kết quả |
+   DEBUG: 2026-04-15 17:21:51,658:      pdf_renderer.py:  470: printSegment: Điểm khác biệt với ReWOO gốc
+   DEBUG: 2026-04-15 17:21:51,658:      pdf_renderer.py:  470: printSegment: : Chúng ta không dùng LLM để tạo plan. Plan là
+   DEBUG: 2026-04-15 17:21:51,658:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,658:      pdf_renderer.py:  470: printSegment: cố định (10 bước) vì bài toán đã được phân tích rõ ràng. LLM chỉ được gọi ở
+   DEBUG: 2026-04-15 17:21:51,658:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,658:      pdf_renderer.py:  470: printSegment: bước 2 (persona extraction) và bước 8 (borderline verification) — đây là
+   DEBUG: 2026-04-15 17:21:51,681:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,681:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,681:      pdf_renderer.py:  470: printSegment: external tool calls
+   DEBUG: 2026-04-15 17:21:51,681:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,681:      pdf_renderer.py:  470: printSegment:  trong ngữ cảnh ReWOO.
+   DEBUG: 2026-04-15 17:21:51,690:      pdf_renderer.py:  470: printSegment: 1.2 ReAct — Reasoning and Acting (Yao et al., 2023)
+   DEBUG: 2026-04-15 17:21:51,692:      pdf_renderer.py:  470: printSegment: Ý tưởng gốc
+   DEBUG: 2026-04-15 17:21:51,693:      pdf_renderer.py:  470: printSegment: : Xen kẽ suy luận (thought) và hành động (action) trong mỗi bước.
+   DEBUG: 2026-04-15 17:21:51,694:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,695:      pdf_renderer.py:  470: printSegment: Agent 
+   DEBUG: 2026-04-15 17:21:51,695:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,696:      pdf_renderer.py:  470: printSegment: nghĩ
+   DEBUG: 2026-04-15 17:21:51,697:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,698:      pdf_renderer.py:  470: printSegment:  trước khi 
+   DEBUG: 2026-04-15 17:21:51,698:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,699:      pdf_renderer.py:  470: printSegment: làm
+   DEBUG: 2026-04-15 17:21:51,700:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,701:      pdf_renderer.py:  470: printSegment: , tạo ra chuỗi
+   DEBUG: 2026-04-15 17:21:51,701:      pdf_renderer.py:  470: printSegment: thought–action–observation.
+   DEBUG: 2026-04-15 17:21:51,702:      pdf_renderer.py:  470: printSegment: Áp dụng trong hệ thống
+   DEBUG: 2026-04-15 17:21:51,703:      pdf_renderer.py:  470: printSegment: : Mỗi module thực hiện một vòng reason–act nhỏ:
+   DEBUG: 2026-04-15 17:21:51,704:      pdf_renderer.py:  470: printSegment:  1 
+   DEBUG: 2026-04-15 17:21:51,705:      pdf_renderer.py:  470: printSegment: risk/rule_engine.py
+   DEBUG: 2026-04-15 17:21:51,706:      pdf_renderer.py:  470: printSegment:  — Reason: kiểm tra 4 hard rules → Act: flag ngay
+   DEBUG: 2026-04-15 17:21:51,709:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,721:      pdf_renderer.py:  470: printSegment: nếu match. Đây là 
+   DEBUG: 2026-04-15 17:21:51,721:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,723:      pdf_renderer.py:  470: printSegment: fast-path
+   DEBUG: 2026-04-15 17:21:51,724:      pdf_renderer.py:  470: printSegment: reasoning
+   DEBUG: 2026-04-15 17:21:51,725:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,725:      pdf_renderer.py:  470: printSegment:  — không cần suy nghĩ thêm cho ca
+   DEBUG: 2026-04-15 17:21:51,727:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,727:      pdf_renderer.py:  470: printSegment: rõ ràng.
+   DEBUG: 2026-04-15 17:21:51,727:      pdf_renderer.py:  470: printSegment:  2 
+   DEBUG: 2026-04-15 17:21:51,727:      pdf_renderer.py:  470: printSegment: risk/scorer.py
+   DEBUG: 2026-04-15 17:21:51,727:      pdf_renderer.py:  470: printSegment:  — Reason: tính composite score từ 8 thành phần có trọng số →
+   DEBUG: 2026-04-15 17:21:51,727:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,727:      pdf_renderer.py:  470: printSegment: Act: phân loại (flag / borderline /
+   DEBUG: 2026-04-15 17:21:51,742:      pdf_renderer.py:  470: printSegment: clear). Bước 
+   DEBUG: 2026-04-15 17:21:51,743:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,745:      pdf_renderer.py:  470: printSegment: boost
+   DEBUG: 2026-04-15 17:21:51,746:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,747:      pdf_renderer.py:  470: printSegment:  cuối cùng là
+   DEBUG: 2026-04-15 17:21:51,748:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,749:      pdf_renderer.py:  470: printSegment: additional reasoning: 
+   DEBUG: 2026-04-15 17:21:51,750:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,750:      pdf_renderer.py:  470: printSegment: nếu chưa flag nhưng nhiều tín hiệu xấu đồng thời,
+   DEBUG: 2026-04-15 17:21:51,751:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,752:      pdf_renderer.py:  470: printSegment: flag anyway
+   DEBUG: 2026-04-15 17:21:51,753:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,753:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-04-15 17:21:51,754:      pdf_renderer.py:  470: printSegment:  3 
+   DEBUG: 2026-04-15 17:21:51,755:      pdf_renderer.py:  470: printSegment: verification/verifier.py
+   DEBUG: 2026-04-15 17:21:51,756:      pdf_renderer.py:  470: printSegment:  — Reason: đếm multi-signal agreement →
+   DEBUG: 2026-04-15 17:21:51,757:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,758:      pdf_renderer.py:  470: printSegment: Act: nâng/hạ confidence hoặc đảo
+   DEBUG: 2026-04-15 17:21:51,762:      pdf_renderer.py:  470: printSegment: flag. Đây chính là self-verification step
+   DEBUG: 2026-04-15 17:21:51,762:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,762:      pdf_renderer.py:  470: printSegment: trong ReAct — agent kiểm tra lại quyết định của chính mình.
+   DEBUG: 2026-04-15 17:21:51,762:      pdf_renderer.py:  470: printSegment:  4 
+   DEBUG: 2026-04-15 17:21:51,762:      pdf_renderer.py:  470: printSegment: verification/llm_verifier.py
+   DEBUG: 2026-04-15 17:21:51,762:      pdf_renderer.py:  470: printSegment:  — Reason: LLM phân tích tóm tắt công dân →
+   DEBUG: 2026-04-15 17:21:51,762:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,774:      pdf_renderer.py:  470: printSegment: Act: đưa ra
+   DEBUG: 2026-04-15 17:21:51,776:      pdf_renderer.py:  470: printSegment: recommendation (flag/no
+   DEBUG: 2026-04-15 17:21:51,777:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:51,778:      pdf_renderer.py:  470: printSegment: flag). Đây là 
+   DEBUG: 2026-04-15 17:21:51,780:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,781:      pdf_renderer.py:  470: printSegment: external reasoning
+   DEBUG: 2026-04-15 17:21:51,783:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,784:      pdf_renderer.py:  470: printSegment:  —
+   DEBUG: 2026-04-15 17:21:51,785:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,788:      pdf_renderer.py:  470: printSegment: delegate cho LLM khi deterministic logic
+   DEBUG: 2026-04-15 17:21:51,789:      pdf_renderer.py:  470: printSegment: không đủ.
+   DEBUG: 2026-04-15 17:21:51,790:      pdf_renderer.py:  470: printSegment: Chuỗi ReAct cụ thể trong scoring
+   DEBUG: 2026-04-15 17:21:51,793:      pdf_renderer.py:  470: printSegment: :
+   DEBUG: 2026-04-15 17:21:51,795:      pdf_renderer.py:  470: printSegment: Thought: "Citizen AXWRAMKB có escalation_count=3, vượt ngưỡng 2"
+   DEBUG: 2026-04-15 17:21:51,797:      pdf_renderer.py:  470: printSegment: Action:  apply_hard_rules → flag=True, confidence=high
+   DEBUG: 2026-04-15 17:21:51,798:      pdf_renderer.py:  470: printSegment: Obs:     hard_rule_triggered
+   DEBUG: 2026-04-15 17:21:51,801:      pdf_renderer.py:  470: printSegment: Thought: "Citizen BMPOTIFN có composite_score=0.52, trong vùng
+   DEBUG: 2026-04-15 17:21:51,802:      pdf_renderer.py:  470: printSegment: borderline"
+   DEBUG: 2026-04-15 17:21:51,804:      pdf_renderer.py:  470: printSegment: Action:  check persona → health_declining=True
+   DEBUG: 2026-04-15 17:21:51,806:      pdf_renderer.py:  470: printSegment: Obs:     flag=True, confidence=low (cần LLM xác nhận)
+   DEBUG: 2026-04-15 17:21:51,809:      pdf_renderer.py:  470: printSegment: Thought: "Gửi summary cho LLM verification"
+   DEBUG: 2026-04-15 17:21:51,809:      pdf_renderer.py:  470: printSegment: Action:  llm_verifier.verify → recommendation=flag,
+   DEBUG: 2026-04-15 17:21:51,809:      pdf_renderer.py:  470: printSegment: reasoning="consistent decline"
+   DEBUG: 2026-04-15 17:21:51,809:      pdf_renderer.py:  470: printSegment: Obs:     confirmed, merge vào quyết định cuối
+   DEBUG: 2026-04-15 17:21:51,814:      pdf_renderer.py:  470: printSegment: 1.3 Reflexion — Self-Reflecting Agents (Shinn et al., 2023)
+   DEBUG: 2026-04-15 17:21:51,814:      pdf_renderer.py:  470: printSegment: Ý tưởng gốc
+   DEBUG: 2026-04-15 17:21:51,814:      pdf_renderer.py:  470: printSegment: : Agent tự đánh giá kết quả, tạo 
+   DEBUG: 2026-04-15 17:21:51,818:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,818:      pdf_renderer.py:  470: printSegment: verbal reflection
+   DEBUG: 2026-04-15 17:21:51,820:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,820:      pdf_renderer.py:  470: printSegment:  (ghi chú
+   DEBUG: 2026-04-15 17:21:51,820:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,821:      pdf_renderer.py:  470: printSegment: bằng ngôn ngữ tự nhiên), và lưu các reflection này vào bộ nhớ dài hạn để cải
+   DEBUG: 2026-04-15 17:21:51,821:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,823:      pdf_renderer.py:  470: printSegment: thiện cho
+   DEBUG: 2026-04-15 17:21:51,824:      pdf_renderer.py:  470: printSegment: lần chạy tiếp theo.
+   DEBUG: 2026-04-15 17:21:51,825:      pdf_renderer.py:  470: printSegment: Áp dụng trong hệ thống
+   DEBUG: 2026-04-15 17:21:51,826:      pdf_renderer.py:  470: printSegment: : 
+   DEBUG: 2026-04-15 17:21:51,827:      pdf_renderer.py:  470: printSegment: memory/reflection_store.py
+   DEBUG: 2026-04-15 17:21:51,828:      pdf_renderer.py:  470: printSegment: Schema reflection store
+   DEBUG: 2026-04-15 17:21:51,829:      pdf_renderer.py:  470: printSegment: :
+   DEBUG: 2026-04-15 17:21:51,829:      pdf_renderer.py:  470: printSegment: {
+   DEBUG: 2026-04-15 17:21:51,830:      pdf_renderer.py:  470: printSegment:   "CITIZEN_ID": [
+   DEBUG: 2026-04-15 17:21:51,831:      pdf_renderer.py:  470: printSegment:     {
+   DEBUG: 2026-04-15 17:21:51,832:      pdf_renderer.py:  470: printSegment:       "timestamp": "2026-04-15T10:30:00",
+   DEBUG: 2026-04-15 17:21:51,833:      pdf_renderer.py:  470: printSegment:       "level": "level_1",
+   DEBUG: 2026-04-15 17:21:51,834:      pdf_renderer.py:  470: printSegment:       "decision": "flag",
+   DEBUG: 2026-04-15 17:21:51,835:      pdf_renderer.py:  470: printSegment:       "confidence": "medium",
+   DEBUG: 2026-04-15 17:21:51,836:      pdf_renderer.py:  470: printSegment:       "borderline_reason": "score near threshold (0.55 vs 0.60)",
+   DEBUG: 2026-04-15 17:21:51,838:      pdf_renderer.py:  470: printSegment:       "reasoning": "Consistent activity decline with persona
+   DEBUG: 2026-04-15 17:21:51,839:      pdf_renderer.py:  470: printSegment: warning signals",
+   DEBUG: 2026-04-15 17:21:51,840:      pdf_renderer.py:  470: printSegment:       "source": "llm_verified"
+   DEBUG: 2026-04-15 17:21:51,841:      pdf_renderer.py:  470: printSegment:     }
+   DEBUG: 2026-04-15 17:21:51,841:      pdf_renderer.py:  470: printSegment:   ],
+   DEBUG: 2026-04-15 17:21:51,843:      pdf_renderer.py:  470: printSegment:   "_global": [
+   DEBUG: 2026-04-15 17:21:51,846:      pdf_renderer.py:  470: printSegment:     {
+   DEBUG: 2026-04-15 17:21:51,849:      pdf_renderer.py:  470: printSegment:       "timestamp": "2026-04-15T10:30:00",
+   DEBUG: 2026-04-15 17:21:51,850:      pdf_renderer.py:  470: printSegment:       "level": "level_1",
+   DEBUG: 2026-04-15 17:21:51,854:      pdf_renderer.py:  470: printSegment:       "heuristic": "Citizens with >3 warning signals and declining
+   DEBUG: 2026-04-15 17:21:51,856:      pdf_renderer.py:  470: printSegment: activity almost always need flagging",
+   DEBUG: 2026-04-15 17:21:51,857:      pdf_renderer.py:  470: printSegment:       "derived_from": "CITIZEN_ID"
+   DEBUG: 2026-04-15 17:21:51,857:      pdf_renderer.py:  470: printSegment:     }
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment:   ]
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: }
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: Luồng Reflexion
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: :
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment:  1 
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: Generate
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: : Sau khi LLM verifier đưa ra quyết định cho một ca borderline,
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: reasoning và memory
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: note được tạo ra
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: (bởi LLM).
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment:  2 
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: Store
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: : 
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: add_reflection()
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment:  lưu per-citizen note VÀ extract global heuristic
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,859:      pdf_renderer.py:  470: printSegment: (nếu memory
+   DEBUG: 2026-04-15 17:21:51,874:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:51,875:      pdf_renderer.py:  470: printSegment: note đủ dài >
+   DEBUG: 2026-04-15 17:21:51,876:      pdf_renderer.py:  470: printSegment: 10 ký tự) vào key 
+   DEBUG: 2026-04-15 17:21:51,876:      pdf_renderer.py:  470: printSegment: _global
+   DEBUG: 2026-04-15 17:21:51,877:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-04-15 17:21:51,878:      pdf_renderer.py:  470: printSegment:  3 
+   DEBUG: 2026-04-15 17:21:51,878:      pdf_renderer.py:  470: printSegment: Retrieve
+   DEBUG: 2026-04-15 17:21:51,880:      pdf_renderer.py:  470: printSegment: : Ở lần chạy tiếp theo, 
+   DEBUG: 2026-04-15 17:21:51,881:      pdf_renderer.py:  470: printSegment: get_citizen_context()
+   DEBUG: 2026-04-15 17:21:51,881:      pdf_renderer.py:  470: printSegment:  lấy 3 notes gần nhất
+   DEBUG: 2026-04-15 17:21:51,882:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,884:      pdf_renderer.py:  470: printSegment: của citizen đó + 5 global heuristics
+   DEBUG: 2026-04-15 17:21:51,885:      pdf_renderer.py:  470: printSegment: gần nhất, format thành context string
+   DEBUG: 2026-04-15 17:21:51,886:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,887:      pdf_renderer.py:  470: printSegment: đưa vào prompt LLM.
+   DEBUG: 2026-04-15 17:21:51,888:      pdf_renderer.py:  470: printSegment:  4 
+   DEBUG: 2026-04-15 17:21:51,889:      pdf_renderer.py:  470: printSegment: Apply
+   DEBUG: 2026-04-15 17:21:51,890:      pdf_renderer.py:  470: printSegment: : LLM verifier nhận reflection context trong prompt, giúp tránh lặp
+   DEBUG: 2026-04-15 17:21:51,891:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,893:      pdf_renderer.py:  470: printSegment: lại sai lầm. Ví dụ: nếu lần trước đã flag sai một
+   DEBUG: 2026-04-15 17:21:51,894:      pdf_renderer.py:  470: printSegment: công dân có profile
+   DEBUG: 2026-04-15 17:21:51,894:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,895:      pdf_renderer.py:  470: printSegment: tương tự, global heuristic sẽ 
+   DEBUG: 2026-04-15 17:21:51,896:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,897:      pdf_renderer.py:  470: printSegment: nhắc
+   DEBUG: 2026-04-15 17:21:51,898:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,898:      pdf_renderer.py:  470: printSegment:  LLM cẩn thận hơn.
+   DEBUG: 2026-04-15 17:21:51,899:      pdf_renderer.py:  470: printSegment: Điểm khác biệt
+   DEBUG: 2026-04-15 17:21:51,900:      pdf_renderer.py:  470: printSegment: : Reflexion gốc dùng cho agent 
+   DEBUG: 2026-04-15 17:21:51,902:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,903:      pdf_renderer.py:  470: printSegment: thử đi thử lại
+   DEBUG: 2026-04-15 17:21:51,903:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,903:      pdf_renderer.py:  470: printSegment:  một task.
+   DEBUG: 2026-04-15 17:21:51,914:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,916:      pdf_renderer.py:  470: printSegment: Ở đây, không có retry — mỗi pipeline run tạo reflection, và run tiếp theo
+   DEBUG: 2026-04-15 17:21:51,917:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,921:      pdf_renderer.py:  470: printSegment: (level
+   DEBUG: 2026-04-15 17:21:51,923:      pdf_renderer.py:  470: printSegment: khác hoặc phase khác) tiêu thụ reflection đó. Đây là 
+   DEBUG: 2026-04-15 17:21:51,925:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,926:      pdf_renderer.py:  470: printSegment: cross-run learning
+   DEBUG: 2026-04-15 17:21:51,928:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:51,929:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-04-15 17:21:51,932:      pdf_renderer.py:  470: printSegment: 1.4 EHRAgent — Electronic Health Record Agent (Shi et al., 2024)
+   DEBUG: 2026-04-15 17:21:51,934:      pdf_renderer.py:  470: printSegment: Ý tưởng gốc
+   DEBUG: 2026-04-15 17:21:51,936:      pdf_renderer.py:  470: printSegment: : Agent chuyên xử lý hồ sơ sức khỏe điện tử, duy trì bộ nhớ
+   DEBUG: 2026-04-15 17:21:51,937:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,940:      pdf_renderer.py:  470: printSegment: dọc (longitudinal memory) theo dõi bệnh nhân qua thời gian, phát hiện xu hướng
+   DEBUG: 2026-04-15 17:21:51,942:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,945:      pdf_renderer.py:  470: printSegment: suy giảm dần dần thay vì chỉ snapshot tức thời.
+   DEBUG: 2026-04-15 17:21:51,947:      pdf_renderer.py:  470: printSegment: Áp dụng trong hệ thống
+   DEBUG: 2026-04-15 17:21:51,948:      pdf_renderer.py:  470: printSegment: : 
+   DEBUG: 2026-04-15 17:21:51,950:      pdf_renderer.py:  470: printSegment: memory/citizen_memory.py
+   DEBUG: 2026-04-15 17:21:51,951:      pdf_renderer.py:  470: printSegment:  + 
+   DEBUG: 2026-04-15 17:21:51,952:      pdf_renderer.py:  470: printSegment: features/temporal_features.py
+   DEBUG: 2026-04-15 17:21:51,953:      pdf_renderer.py:  470: printSegment: Citizen Memory
+   DEBUG: 2026-04-15 17:21:51,955:      pdf_renderer.py:  470: printSegment:  — Mỗi công dân có một file JSON riêng lưu:
+   DEBUG: 2026-04-15 17:21:51,956:      pdf_renderer.py:  470: printSegment: {
+   DEBUG: 2026-04-15 17:21:51,957:      pdf_renderer.py:  470: printSegment:   "citizen_id": "AXWRAMKB",
+   DEBUG: 2026-04-15 17:21:51,959:      pdf_renderer.py:  470: printSegment:   "baseline_activity": 65.3,
+   DEBUG: 2026-04-15 17:21:51,959:      pdf_renderer.py:  470: printSegment:   "baseline_sleep": 58.2,
+   DEBUG: 2026-04-15 17:21:51,961:      pdf_renderer.py:  470: printSegment:   "baseline_env": 32.1,
+   DEBUG: 2026-04-15 17:21:51,961:      pdf_renderer.py:  470: printSegment:   "baseline_event_interval_days": 21.5,
+   DEBUG: 2026-04-15 17:21:51,961:      pdf_renderer.py:  470: printSegment:   "recent_activity": 42.1,
+   DEBUG: 2026-04-15 17:21:51,961:      pdf_renderer.py:  470: printSegment:   "recent_sleep": 38.5,
+   DEBUG: 2026-04-15 17:21:51,961:      pdf_renderer.py:  470: printSegment:   "recent_env": 55.8,
+   DEBUG: 2026-04-15 17:21:51,961:      pdf_renderer.py:  470: printSegment:   "recent_event_interval_days": 12.3,
+   DEBUG: 2026-04-15 17:21:51,961:      pdf_renderer.py:  470: printSegment:   "activity_drift": -23.2,
+   DEBUG: 2026-04-15 17:21:51,961:      pdf_renderer.py:  470: printSegment:   "sleep_drift": -19.7,
+   DEBUG: 2026-04-15 17:21:51,970:      pdf_renderer.py:  470: printSegment:   "env_drift": 23.7,
+   DEBUG: 2026-04-15 17:21:51,972:      pdf_renderer.py:  470: printSegment:   "persona_risk": "high",
+   DEBUG: 2026-04-15 17:21:51,975:      pdf_renderer.py:  470: printSegment:   "verifier_notes": ["LLM confirmed decline pattern at level_1"]
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment: }
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment: Temporal analysis
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment:  — Lấy cảm hứng trực tiếp từ cách EHRAgent phân tích
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment: chuỗi thời gian y tế:
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment: | Concept EHRAgent | Triển khai | Module |
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment: |------------------|-----------|--------|
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,977:      pdf_renderer.py:  470: printSegment: | Longitudinal timeline | Sắp xếp events theo
+   DEBUG: 2026-04-15 17:21:51,991:      pdf_renderer.py:  470: printSegment: timestamp | 
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment: data/joiner.py
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment: | Baseline vs Recent | Chia 50% đầu / 30% cuối | 
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment: features/temporal_features.py
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment: | Trend detection | Linear regression slopes | 
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment: features/temporal_features.py
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment: | Drift signals | 
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment: recent - baseline
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment:  differences | 
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment: features/temporal_features.py
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:51,992:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,007:      pdf_renderer.py:  470: printSegment: | Escalation tracking | Đếm emergency/specialist/follow-up | 
+   DEBUG: 2026-04-15 17:21:52,008:      pdf_renderer.py:  470: printSegment: features/temporal_features.py
+   DEBUG: 2026-04-15 17:21:52,010:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,010:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,011:      pdf_renderer.py:  470: printSegment: | Per-patient memory | JSON file per citizen | 
+   DEBUG: 2026-04-15 17:21:52,012:      pdf_renderer.py:  470: printSegment: memory/citizen_memory.py
+   DEBUG: 2026-04-15 17:21:52,013:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,014:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,015:      pdf_renderer.py:  470: printSegment: | Crisis detection | Same-day event clustering | 
+   DEBUG: 2026-04-15 17:21:52,015:      pdf_renderer.py:  470: printSegment: features/temporal_features.py
+   DEBUG: 2026-04-15 17:21:52,015:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,015:      pdf_renderer.py:  470: printSegment: 43+ features được tính
+   DEBUG: 2026-04-15 17:21:52,015:      pdf_renderer.py:  470: printSegment:  bao gồm:
+   DEBUG: 2026-04-15 17:21:52,015:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,021:      pdf_renderer.py:  470: printSegment: Baselines
+   DEBUG: 2026-04-15 17:21:52,025:      pdf_renderer.py:  470: printSegment:  (4): 
+   DEBUG: 2026-04-15 17:21:52,028:      pdf_renderer.py:  470: printSegment: baseline_activity
+   DEBUG: 2026-04-15 17:21:52,028:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,030:      pdf_renderer.py:  470: printSegment: baseline_sleep
+   DEBUG: 2026-04-15 17:21:52,032:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,032:      pdf_renderer.py:  470: printSegment: baseline_env
+   DEBUG: 2026-04-15 17:21:52,032:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,034:      pdf_renderer.py:  470: printSegment: baseline_event_interval_days
+   DEBUG: 2026-04-15 17:21:52,034:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,036:      pdf_renderer.py:  470: printSegment: Recent
+   DEBUG: 2026-04-15 17:21:52,036:      pdf_renderer.py:  470: printSegment:  (4): 
+   DEBUG: 2026-04-15 17:21:52,038:      pdf_renderer.py:  470: printSegment: recent_activity
+   DEBUG: 2026-04-15 17:21:52,038:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,038:      pdf_renderer.py:  470: printSegment: recent_sleep
+   DEBUG: 2026-04-15 17:21:52,041:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,041:      pdf_renderer.py:  470: printSegment: recent_env
+   DEBUG: 2026-04-15 17:21:52,042:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,043:      pdf_renderer.py:  470: printSegment: recent_event_interval_days
+   DEBUG: 2026-04-15 17:21:52,044:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,045:      pdf_renderer.py:  470: printSegment: Drifts
+   DEBUG: 2026-04-15 17:21:52,046:      pdf_renderer.py:  470: printSegment:  (3): 
+   DEBUG: 2026-04-15 17:21:52,048:      pdf_renderer.py:  470: printSegment: activity_drift
+   DEBUG: 2026-04-15 17:21:52,049:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,050:      pdf_renderer.py:  470: printSegment: sleep_drift
+   DEBUG: 2026-04-15 17:21:52,051:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,052:      pdf_renderer.py:  470: printSegment: env_drift
+   DEBUG: 2026-04-15 17:21:52,053:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,054:      pdf_renderer.py:  470: printSegment: Rolling
+   DEBUG: 2026-04-15 17:21:52,054:      pdf_renderer.py:  470: printSegment:  (3): 
+   DEBUG: 2026-04-15 17:21:52,054:      pdf_renderer.py:  470: printSegment: rolling_activity_mean
+   DEBUG: 2026-04-15 17:21:52,054:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,057:      pdf_renderer.py:  470: printSegment: rolling_sleep_mean
+   DEBUG: 2026-04-15 17:21:52,058:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,059:      pdf_renderer.py:  470: printSegment: rolling_activity_std
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment: Deltas
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment:  (2): 
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment: activity_delta_last
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment: sleep_delta_last
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment: Slopes
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment:  (5): 
+   DEBUG: 2026-04-15 17:21:52,061:      pdf_renderer.py:  470: printSegment: activity_slope
+   DEBUG: 2026-04-15 17:21:52,070:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,070:      pdf_renderer.py:  470: printSegment: sleep_slope
+   DEBUG: 2026-04-15 17:21:52,070:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,070:      pdf_renderer.py:  470: printSegment: env_slope
+   DEBUG: 2026-04-15 17:21:52,074:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,075:      pdf_renderer.py:  470: printSegment: wellbeing_slope
+   DEBUG: 2026-04-15 17:21:52,076:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,077:      pdf_renderer.py:  470: printSegment: event_interval_slope
+   DEBUG: 2026-04-15 17:21:52,078:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,079:      pdf_renderer.py:  470: printSegment: Recent extremes
+   DEBUG: 2026-04-15 17:21:52,080:      pdf_renderer.py:  470: printSegment:  (5): 
+   DEBUG: 2026-04-15 17:21:52,081:      pdf_renderer.py:  470: printSegment: recent_activity_min
+   DEBUG: 2026-04-15 17:21:52,082:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,083:      pdf_renderer.py:  470: printSegment: recent_sleep_min
+   DEBUG: 2026-04-15 17:21:52,083:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,084:      pdf_renderer.py:  470: printSegment: last_activity
+   DEBUG: 2026-04-15 17:21:52,086:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,087:      pdf_renderer.py:  470: printSegment: last_sleep
+   DEBUG: 2026-04-15 17:21:52,088:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,088:      pdf_renderer.py:  470: printSegment: last_env
+   DEBUG: 2026-04-15 17:21:52,089:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,090:      pdf_renderer.py:  470: printSegment: Escalation
+   DEBUG: 2026-04-15 17:21:52,090:      pdf_renderer.py:  470: printSegment:  (4): 
+   DEBUG: 2026-04-15 17:21:52,091:      pdf_renderer.py:  470: printSegment: escalation_count
+   DEBUG: 2026-04-15 17:21:52,092:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,092:      pdf_renderer.py:  470: printSegment: has_escalation
+   DEBUG: 2026-04-15 17:21:52,093:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,093:      pdf_renderer.py:  470: printSegment: escalation_ratio
+   DEBUG: 2026-04-15 17:21:52,094:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,095:      pdf_renderer.py:  470: printSegment: first_escalation_pos
+   DEBUG: 2026-04-15 17:21:52,095:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,096:      pdf_renderer.py:  470: printSegment: Crisis
+   DEBUG: 2026-04-15 17:21:52,097:      pdf_renderer.py:  470: printSegment:  (1): 
+   DEBUG: 2026-04-15 17:21:52,097:      pdf_renderer.py:  470: printSegment: same_day_max_events
+   DEBUG: 2026-04-15 17:21:52,098:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,099:      pdf_renderer.py:  470: printSegment: Intervals
+   DEBUG: 2026-04-15 17:21:52,099:      pdf_renderer.py:  470: printSegment:  (4): 
+   DEBUG: 2026-04-15 17:21:52,101:      pdf_renderer.py:  470: printSegment: event_interval_mean
+   DEBUG: 2026-04-15 17:21:52,104:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,107:      pdf_renderer.py:  470: printSegment: event_interval_std
+   DEBUG: 2026-04-15 17:21:52,110:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,111:      pdf_renderer.py:  470: printSegment: event_interval_last
+   DEBUG: 2026-04-15 17:21:52,111:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,111:      pdf_renderer.py:  470: printSegment: event_interval_slope
+   DEBUG: 2026-04-15 17:21:52,115:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,115:      pdf_renderer.py:  470: printSegment: Meta
+   DEBUG: 2026-04-15 17:21:52,115:      pdf_renderer.py:  470: printSegment:  (1): 
+   DEBUG: 2026-04-15 17:21:52,119:      pdf_renderer.py:  470: printSegment: total_events
+   DEBUG: 2026-04-15 17:21:52,119:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,122:      pdf_renderer.py:  470: printSegment: Static
+   DEBUG: 2026-04-15 17:21:52,122:      pdf_renderer.py:  470: printSegment:  (7): 
+   DEBUG: 2026-04-15 17:21:52,122:      pdf_renderer.py:  470: printSegment: age
+   DEBUG: 2026-04-15 17:21:52,124:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,125:      pdf_renderer.py:  470: printSegment: age_risk
+   DEBUG: 2026-04-15 17:21:52,126:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,127:      pdf_renderer.py:  470: printSegment: job_risk
+   DEBUG: 2026-04-15 17:21:52,127:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,128:      pdf_renderer.py:  470: printSegment: persona_risk_score
+   DEBUG: 2026-04-15 17:21:52,129:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,130:      pdf_renderer.py:  470: printSegment: persona_keyword_count
+   DEBUG: 2026-04-15 17:21:52,131:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,132:      pdf_renderer.py:  470: printSegment: persona_health_declining
+   DEBUG: 2026-04-15 17:21:52,133:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,134:      pdf_renderer.py:  470: printSegment: persona_social_withdrawing
+   DEBUG: 2026-04-15 17:21:52,135:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,135:      pdf_renderer.py:  470: printSegment: Mobility
+   DEBUG: 2026-04-15 17:21:52,138:      pdf_renderer.py:  470: printSegment:  (8): 
+   DEBUG: 2026-04-15 17:21:52,139:      pdf_renderer.py:  470: printSegment: mean/max/std_distance_from_home
+   DEBUG: 2026-04-15 17:21:52,139:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,141:      pdf_renderer.py:  470: printSegment: radius_of_gyration
+   DEBUG: 2026-04-15 17:21:52,142:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,142:      pdf_renderer.py:  470: printSegment: unique_cities
+   DEBUG: 2026-04-15 17:21:52,144:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,144:      pdf_renderer.py:  470: printSegment: home_city_ratio
+   DEBUG: 2026-04-15 17:21:52,145:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,145:      pdf_renderer.py:  470: printSegment: mobility_trend
+   DEBUG: 2026-04-15 17:21:52,146:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,146:      pdf_renderer.py:  470: printSegment: location_entropy
+   DEBUG: 2026-04-15 17:21:52,147:      pdf_renderer.py:  470: printSegment: 1.5 Toolformer — LLM Decides When to Use Tools (Schick et al., 2023)
+   DEBUG: 2026-04-15 17:21:52,148:      pdf_renderer.py:  470: printSegment: Ý tưởng gốc
+   DEBUG: 2026-04-15 17:21:52,149:      pdf_renderer.py:  470: printSegment: : LLM tự học được khi nào cần gọi external tool (API, database,
+   DEBUG: 2026-04-15 17:21:52,150:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,151:      pdf_renderer.py:  470: printSegment: calculator) và khi nào tự xử lý đủ. Giảm thiểu tool calls không cần thiết.
+   DEBUG: 2026-04-15 17:21:52,151:      pdf_renderer.py:  470: printSegment: Áp dụng trong hệ thống
+   DEBUG: 2026-04-15 17:21:52,152:      pdf_renderer.py:  470: printSegment: : Hệ thống quyết định khi nào cần gọi LLM dựa trên
+   DEBUG: 2026-04-15 17:21:52,153:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,153:      pdf_renderer.py:  470: printSegment: confidence level — không gọi LLM cho mọi case:
+   DEBUG: 2026-04-15 17:21:52,154:      pdf_renderer.py:  470: printSegment:                                 ┌──────────────────┐
+   DEBUG: 2026-04-15 17:21:52,164:      pdf_renderer.py:  470: printSegment:                                 │   Composite Score │
+   DEBUG: 2026-04-15 17:21:52,167:      pdf_renderer.py:  470: printSegment:                                 └────────┬─────────┘
+   DEBUG: 2026-04-15 17:21:52,177:      pdf_renderer.py:  470: printSegment:                                          │
+   DEBUG: 2026-04-15 17:21:52,179:      pdf_renderer.py:  470: printSegment:                           ┌──────────────┼──────────────┐
+   DEBUG: 2026-04-15 17:21:52,191:      pdf_renderer.py:  470: printSegment:                           │              │              │
+   DEBUG: 2026-04-15 17:21:52,192:      pdf_renderer.py:  470: printSegment:                      score ≥ 0.6    0.3 ≤ s < 0.6   score < 0.3
+   DEBUG: 2026-04-15 17:21:52,193:      pdf_renderer.py:  470: printSegment:                           │              │              │
+   DEBUG: 2026-04-15 17:21:52,194:      pdf_renderer.py:  470: printSegment:                      FLAG (high)    BORDERLINE      CLEAR (med)
+   DEBUG: 2026-04-15 17:21:52,195:      pdf_renderer.py:  470: printSegment:                           │              │              │
+   DEBUG: 2026-04-15 17:21:52,196:      pdf_renderer.py:  470: printSegment:                     NO LLM needed   LLM CALLED     NO LLM needed
+   DEBUG: 2026-04-15 17:21:52,197:      pdf_renderer.py:  470: printSegment:                           │              │              │
+   DEBUG: 2026-04-15 17:21:52,198:      pdf_renderer.py:  470: printSegment:                           │         ┌────┴────┐         │
+   DEBUG: 2026-04-15 17:21:52,199:      pdf_renderer.py:  470: printSegment:                           │         │ LLM     │         │
+   DEBUG: 2026-04-15 17:21:52,200:      pdf_renderer.py:  470: printSegment:                           │         │ Verifier│         │
+   DEBUG: 2026-04-15 17:21:52,200:      pdf_renderer.py:  470: printSegment:                           │         └────┬────┘         │
+   DEBUG: 2026-04-15 17:21:52,201:      pdf_renderer.py:  470: printSegment:                           │              │              │
+   DEBUG: 2026-04-15 17:21:52,202:      pdf_renderer.py:  470: printSegment:                           └──────────────┼──────────────┘
+   DEBUG: 2026-04-15 17:21:52,203:      pdf_renderer.py:  470: printSegment:                                          │
+   DEBUG: 2026-04-15 17:21:52,204:      pdf_renderer.py:  470: printSegment:                                    FINAL DECISION
+   DEBUG: 2026-04-15 17:21:52,204:      pdf_renderer.py:  470: printSegment: Hệ thống 
+   DEBUG: 2026-04-15 17:21:52,205:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,206:      pdf_renderer.py:  470: printSegment: quyết định
+   DEBUG: 2026-04-15 17:21:52,206:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,208:      pdf_renderer.py:  470: printSegment:  gọi LLM khi
+   DEBUG: 2026-04-15 17:21:52,208:      pdf_renderer.py:  470: printSegment: :
+   DEBUG: 2026-04-15 17:21:52,209:      pdf_renderer.py:  470: printSegment: | Điều kiện | LLM called? | Module quyết định |
+   DEBUG: 2026-04-15 17:21:52,210:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,210:      pdf_renderer.py:  470: printSegment: |-----------|-------------|-------------------|
+   DEBUG: 2026-04-15 17:21:52,210:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,210:      pdf_renderer.py:  470: printSegment: | Hard rule triggered (≥2 escalations, crisis
+   DEBUG: 2026-04-15 17:21:52,223:      pdf_renderer.py:  470: printSegment: cluster) | Không | 
+   DEBUG: 2026-04-15 17:21:52,225:      pdf_renderer.py:  470: printSegment: risk/rule_engine.py
+   DEBUG: 2026-04-15 17:21:52,225:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,226:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,227:      pdf_renderer.py:  470: printSegment: | Composite score ≥ 0.6 (rõ ràng flag) | Không | 
+   DEBUG: 2026-04-15 17:21:52,227:      pdf_renderer.py:  470: printSegment: risk/scorer.py
+   DEBUG: 2026-04-15 17:21:52,228:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,228:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,229:      pdf_renderer.py:  470: printSegment: |
+   DEBUG: 2026-04-15 17:21:52,229:      pdf_renderer.py:  470: printSegment: Score 
+   DEBUG: 2026-04-15 17:21:52,231:      pdf_renderer.py:  470: printSegment: <
+   DEBUG: 2026-04-15 17:21:52,232:      pdf_renderer.py:  470: printSegment:  0.3 (rõ ràng clear) | Không | 
+   DEBUG: 2026-04-15 17:21:52,232:      pdf_renderer.py:  470: printSegment: risk/scorer.py
+   DEBUG: 2026-04-15 17:21:52,233:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,234:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,234:      pdf_renderer.py:  470: printSegment: | Score trong 
+   DEBUG: 2026-04-15 17:21:52,235:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:52,235:      pdf_renderer.py:  470: printSegment: 0.3, 0.6) — borderline | 
+   DEBUG: 2026-04-15 17:21:52,236:      pdf_renderer.py:  470: printSegment: Có
+   DEBUG: 2026-04-15 17:21:52,237:      pdf_renderer.py:  470: printSegment:  | 
+   DEBUG: 2026-04-15 17:21:52,238:      pdf_renderer.py:  470: printSegment: verification/borderline_selector.py
+   DEBUG: 2026-04-15 17:21:52,238:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,239:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,239:      pdf_renderer.py:  470: printSegment: | Confidence = 
+   DEBUG: 2026-04-15 17:21:52,241:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,242:      pdf_renderer.py:  470: printSegment: low
+   DEBUG: 2026-04-15 17:21:52,245:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,246:      pdf_renderer.py:  470: printSegment:  | 
+   DEBUG: 2026-04-15 17:21:52,247:      pdf_renderer.py:  470: printSegment: Có
+   DEBUG: 2026-04-15 17:21:52,247:      pdf_renderer.py:  470: printSegment:  | 
+   DEBUG: 2026-04-15 17:21:52,249:      pdf_renderer.py:  470: printSegment: verification/borderline_selector.py
+   DEBUG: 2026-04-15 17:21:52,250:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,250:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,251:      pdf_renderer.py:  470: printSegment: | Persona vuln cao nhưng chưa flag | 
+   DEBUG: 2026-04-15 17:21:52,252:      pdf_renderer.py:  470: printSegment: Có
+   DEBUG: 2026-04-15 17:21:52,253:      pdf_renderer.py:  470: printSegment:  | 
+   DEBUG: 2026-04-15 17:21:52,254:      pdf_renderer.py:  470: printSegment: verification/borderline_selector.py
+   DEBUG: 2026-04-15 17:21:52,255:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,256:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,257:      pdf_renderer.py:  470: printSegment: | Đã flag nhưng persona vuln thấp (possible false positive) | 
+   DEBUG: 2026-04-15 17:21:52,258:      pdf_renderer.py:  470: printSegment: Có
+   DEBUG: 2026-04-15 17:21:52,259:      pdf_renderer.py:  470: printSegment:  | 
+   DEBUG: 2026-04-15 17:21:52,260:      pdf_renderer.py:  470: printSegment: verification/borderline_selector.py
+   DEBUG: 2026-04-15 17:21:52,260:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,260:      pdf_renderer.py:  470: printSegment: 7 tiêu chí chọn borderline
+   DEBUG: 2026-04-15 17:21:52,260:      pdf_renderer.py:  470: printSegment:  (chi tiết):
+   DEBUG: 2026-04-15 17:21:52,260:      pdf_renderer.py:  470: printSegment:  1 
+   DEBUG: 2026-04-15 17:21:52,260:      pdf_renderer.py:  470: printSegment: |score - 0.6| ≤ 0.15
+   DEBUG: 2026-04-15 17:21:52,260:      pdf_renderer.py:  470: printSegment:  — Gần ngưỡng flag
+   DEBUG: 2026-04-15 17:21:52,260:      pdf_renderer.py:  470: printSegment:  2 
+   DEBUG: 2026-04-15 17:21:52,270:      pdf_renderer.py:  470: printSegment: confidence == "low"
+   DEBUG: 2026-04-15 17:21:52,271:      pdf_renderer.py:  470: printSegment:  — Deterministic không tự tin
+   DEBUG: 2026-04-15 17:21:52,271:      pdf_renderer.py:  470: printSegment:  3 
+   DEBUG: 2026-04-15 17:21:52,271:      pdf_renderer.py:  470: printSegment: persona_vuln ∈ {high, critical} AND not flagged
+   DEBUG: 2026-04-15 17:21:52,274:      pdf_renderer.py:  470: printSegment:  — Persona gợi ý rủi ro
+   DEBUG: 2026-04-15 17:21:52,274:      pdf_renderer.py:  470: printSegment:  4 
+   DEBUG: 2026-04-15 17:21:52,276:      pdf_renderer.py:  470: printSegment: persona_warnings ≥ 3 AND not flagged
+   DEBUG: 2026-04-15 17:21:52,277:      pdf_renderer.py:  470: printSegment:  — Nhiều warning signals
+   DEBUG: 2026-04-15 17:21:52,278:      pdf_renderer.py:  470: printSegment:  5 
+   DEBUG: 2026-04-15 17:21:52,279:      pdf_renderer.py:  470: printSegment: activity_drift < -8 AND escalation=0 AND not flagged
+   DEBUG: 2026-04-15 17:21:52,280:      pdf_renderer.py:  470: printSegment:  — Activity giảm mạnh nhưng chưa
+   DEBUG: 2026-04-15 17:21:52,281:      pdf_renderer.py:  470: printSegment: escalation
+   DEBUG: 2026-04-15 17:21:52,282:      pdf_renderer.py:  470: printSegment:  6 
+   DEBUG: 2026-04-15 17:21:52,283:      pdf_renderer.py:  470: printSegment: sleep_drift < -10 AND escalation=0 AND not flagged
+   DEBUG: 2026-04-15 17:21:52,284:      pdf_renderer.py:  470: printSegment:  — Sleep giảm mạnh
+   DEBUG: 2026-04-15 17:21:52,285:      pdf_renderer.py:  470: printSegment:  7 
+   DEBUG: 2026-04-15 17:21:52,287:      pdf_renderer.py:  470: printSegment: flagged AND persona_vuln=low AND no warnings
+   DEBUG: 2026-04-15 17:21:52,288:      pdf_renderer.py:  470: printSegment:  — Có thể false positive
+   DEBUG: 2026-04-15 17:21:52,289:      pdf_renderer.py:  470: printSegment: Đây chính là tinh thần Toolformer: không gọi tool (LLM) khi không cần thiết,
+   DEBUG: 2026-04-15 17:21:52,290:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,291:      pdf_renderer.py:  470: printSegment: chỉ gọi khi deterministic logic 
+   DEBUG: 2026-04-15 17:21:52,292:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,293:      pdf_renderer.py:  470: printSegment: không chắc
+   DEBUG: 2026-04-15 17:21:52,294:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,295:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-04-15 17:21:52,296:      pdf_renderer.py:  470: printSegment: 2. Kiến trúc tổng thể
+   DEBUG: 2026-04-15 17:21:52,298:      pdf_renderer.py:  470: printSegment: ┌─────────────────────────────────────────────────────────────────────────────┐
+   DEBUG: 2026-04-15 17:21:52,301:      pdf_renderer.py:  470: printSegment: │                           PIPELINE ORCHESTRATOR                    
+   DEBUG: 2026-04-15 17:21:52,302:      pdf_renderer.py:  470: printSegment:         │
+   DEBUG: 2026-04-15 17:21:52,305:      pdf_renderer.py:  470: printSegment: │                        pipelines/run_phase2.py                     
+   DEBUG: 2026-04-15 17:21:52,305:      pdf_renderer.py:  470: printSegment:        │
+   DEBUG: 2026-04-15 17:21:52,309:      pdf_renderer.py:  470: printSegment: │                                                                    
+   DEBUG: 2026-04-15 17:21:52,310:      pdf_renderer.py:  470: printSegment:         │
+   DEBUG: 2026-04-15 17:21:52,310:      pdf_renderer.py:  470: printSegment: │  init_session() ──────────────────────────────────────────── flush_traces() │
+   DEBUG: 2026-04-15 17:21:52,310:      pdf_renderer.py:  470: printSegment: │       │                                                          │     
+   DEBUG: 2026-04-15 17:21:52,310:      pdf_renderer.py:  470: printSegment:     │
+   DEBUG: 2026-04-15 17:21:52,310:      pdf_renderer.py:  470: printSegment: │  ┌────▼──────────────────────────────────────────────────────────▼────┐     │
+   DEBUG: 2026-04-15 17:21:52,329:      pdf_renderer.py:  470: printSegment: │  │                        10-STEP WORKFLOW                          
+   DEBUG: 2026-04-15 17:21:52,330:      pdf_renderer.py:  470: printSegment: │     │
+   DEBUG: 2026-04-15 17:21:52,332:      pdf_renderer.py:  470: printSegment: │  │                                                                   
+   DEBUG: 2026-04-15 17:21:52,333:      pdf_renderer.py:  470: printSegment: │     │
+   DEBUG: 2026-04-15 17:21:52,334:      pdf_renderer.py:  470: printSegment: │  │  ┌──────┐  ┌─────────┐  ┌────────┐  ┌──────────┐  ┌───────┐     │     │
+   DEBUG: 2026-04-15 17:21:52,334:      pdf_renderer.py:  470: printSegment: │  │  │OBSERVE│→│ PROFILE  │→│ REASON │→│ REMEMBER │→│ SCORE │     │     │
+   DEBUG: 2026-04-15 17:21:52,335:      pdf_renderer.py:  470: printSegment: │  │  └──────┘  └─────────┘  └────────┘  └──────────┘  └───┬───┘     │     │
+   DEBUG: 2026-04-15 17:21:52,336:      pdf_renderer.py:  470: printSegment: │  │                                                        │         │    
+   DEBUG: 2026-04-15 17:21:52,337:      pdf_renderer.py:  470: printSegment: │
+   DEBUG: 2026-04-15 17:21:52,337:      pdf_renderer.py:  470: printSegment: │  │  ┌──────────┐  ┌────────┐  ┌─────────┐  ┌───────┐  ┌──▼────┐   │     │
+   DEBUG: 2026-04-15 17:21:52,338:      pdf_renderer.py:  470: printSegment: │  │  │  OUTPUT  │←│ MERGE  │←│VERIFY-L │←│SELECT │←│VERIFY-D│   │     │
+   DEBUG: 2026-04-15 17:21:52,339:      pdf_renderer.py:  470: printSegment: │  │  └──────────┘  └────────┘  └─────────┘  └───────┘  └───────┘   │     │
+   DEBUG: 2026-04-15 17:21:52,339:      pdf_renderer.py:  470: printSegment: │  └────────────────────────────────────────────────────────────────────┘     │
+   DEBUG: 2026-04-15 17:21:52,340:      pdf_renderer.py:  470: printSegment: └─────────────────────────────────────────────────────────────────────────────┘
+   DEBUG: 2026-04-15 17:21:52,341:      pdf_renderer.py:  470: printSegment: LAYER DEPENDENCIES:
+   DEBUG: 2026-04-15 17:21:52,341:      pdf_renderer.py:  470: printSegment: ┌──────────────────┐
+   DEBUG: 2026-04-15 17:21:52,342:      pdf_renderer.py:  470: printSegment: │   config.py       │ ← Env vars + YAML config
+   DEBUG: 2026-04-15 17:21:52,342:      pdf_renderer.py:  470: printSegment: └────────┬─────────┘
+   DEBUG: 2026-04-15 17:21:52,343:      pdf_renderer.py:  470: printSegment:          │
+   DEBUG: 2026-04-15 17:21:52,343:      pdf_renderer.py:  470: printSegment:   ┌──────▼──────────────────────────────────────────────────┐
+   DEBUG: 2026-04-15 17:21:52,344:      pdf_renderer.py:  470: printSegment:   │                    DATA LAYER                           │
+   DEBUG: 2026-04-15 17:21:52,345:      pdf_renderer.py:  470: printSegment:   │  data/loaders.py ─── data/joiner.py ─── schemas/types  │
+   DEBUG: 2026-04-15 17:21:52,345:      pdf_renderer.py:  470: printSegment:   └────────┬────────────────────────────────────────────────┘
+   DEBUG: 2026-04-15 17:21:52,346:      pdf_renderer.py:  470: printSegment:            │
+   DEBUG: 2026-04-15 17:21:52,346:      pdf_renderer.py:  470: printSegment:   ┌────────▼────────────────────────────────────────────────┐
+   DEBUG: 2026-04-15 17:21:52,347:      pdf_renderer.py:  470: printSegment:   │                  FEATURE LAYER                          │
+   DEBUG: 2026-04-15 17:21:52,348:      pdf_renderer.py:  470: printSegment:   │  features/static ─── features/temporal ─── features/mob │
+   DEBUG: 2026-04-15 17:21:52,348:      pdf_renderer.py:  470: printSegment:   └────────┬────────────────────────────────────────────────┘
+   DEBUG: 2026-04-15 17:21:52,349:      pdf_renderer.py:  470: printSegment:            │
+   DEBUG: 2026-04-15 17:21:52,350:      pdf_renderer.py:  470: printSegment:   ┌────────▼────────────────────────────────────────────────┐
+   DEBUG: 2026-04-15 17:21:52,350:      pdf_renderer.py:  470: printSegment:   │                  MEMORY LAYER                           │
+   DEBUG: 2026-04-15 17:21:52,351:      pdf_renderer.py:  470: printSegment:   │  memory/citizen_memory ────── memory/reflection_store   │
+   DEBUG: 2026-04-15 17:21:52,352:      pdf_renderer.py:  470: printSegment:   └────────┬────────────────────────────────────────────────┘
+   DEBUG: 2026-04-15 17:21:52,352:      pdf_renderer.py:  470: printSegment:            │
+   DEBUG: 2026-04-15 17:21:52,353:      pdf_renderer.py:  470: printSegment:   ┌────────▼────────────────────────────────────────────────┐
+   DEBUG: 2026-04-15 17:21:52,353:      pdf_renderer.py:  470: printSegment:   │                  RISK LAYER                             │
+   DEBUG: 2026-04-15 17:21:52,354:      pdf_renderer.py:  470: printSegment:   │  risk/rule_engine ─────────── risk/scorer               │
+   DEBUG: 2026-04-15 17:21:52,355:      pdf_renderer.py:  470: printSegment:   └────────┬────────────────────────────────────────────────┘
+   DEBUG: 2026-04-15 17:21:52,355:      pdf_renderer.py:  470: printSegment:            │
+   DEBUG: 2026-04-15 17:21:52,356:      pdf_renderer.py:  470: printSegment:   ┌────────▼────────────────────────────────────────────────┐
+   DEBUG: 2026-04-15 17:21:52,357:      pdf_renderer.py:  470: printSegment:   │               VERIFICATION LAYER                        │
+   DEBUG: 2026-04-15 17:21:52,358:      pdf_renderer.py:  470: printSegment:   │  verifier ── borderline_selector ── summary_builder     │
+   DEBUG: 2026-04-15 17:21:52,360:      pdf_renderer.py:  470: printSegment:   │                      │                                   │
+   DEBUG: 2026-04-15 17:21:52,361:      pdf_renderer.py:  470: printSegment:   │               llm_verifier (calls LLM)                  │
+   DEBUG: 2026-04-15 17:21:52,362:      pdf_renderer.py:  470: printSegment:   └────────┬─────────────┼──────────────────────────────────┘
+   DEBUG: 2026-04-15 17:21:52,362:      pdf_renderer.py:  470: printSegment:            │             │
+   DEBUG: 2026-04-15 17:21:52,363:      pdf_renderer.py:  470: printSegment:   ┌────────▼─────────────▼──────────────────────────────────┐
+   DEBUG: 2026-04-15 17:21:52,363:      pdf_renderer.py:  470: printSegment:   │                   LLM LAYER                             │
+   DEBUG: 2026-04-15 17:21:52,364:      pdf_renderer.py:  470: printSegment:   │  ┌──────────────────────────────────────────────────┐   │
+   DEBUG: 2026-04-15 17:21:52,365:      pdf_renderer.py:  470: printSegment:   │  │  llm/client.py (abstraction chung)               │   │
+   DEBUG: 2026-04-15 17:21:52,365:      pdf_renderer.py:  470: printSegment:   │  │    ↓ cache hit? → return                         │   │
+   DEBUG: 2026-04-15 17:21:52,366:      pdf_renderer.py:  470: printSegment:   │  │    ↓ tracing on? → openrouter_langchain_client   │   │
+   DEBUG: 2026-04-15 17:21:52,367:      pdf_renderer.py:  470: printSegment:   │  │    ↓ fallback → direct HTTP requests             │   │
+   DEBUG: 2026-04-15 17:21:52,367:      pdf_renderer.py:  470: printSegment:   │  └──────────────────────────────────────────────────┘   │
+   DEBUG: 2026-04-15 17:21:52,368:      pdf_renderer.py:  470: printSegment:   │  ┌──────────────────────────────────────────────────┐   │
+   DEBUG: 2026-04-15 17:21:52,368:      pdf_renderer.py:  470: printSegment:   │  │  llm/openrouter_langchain_client.py              │   │
+   DEBUG: 2026-04-15 17:21:52,369:      pdf_renderer.py:  470: printSegment:   │  │  (DUY NHẤT import LangChain + ChatOpenAI)        │   │
+   DEBUG: 2026-04-15 17:21:52,369:      pdf_renderer.py:  470: printSegment:   │  └──────────────────────────────────────────────────┘   │
+   DEBUG: 2026-04-15 17:21:52,370:      pdf_renderer.py:  470: printSegment:   │  ┌──────────────────────────────────────────────────┐   │
+   DEBUG: 2026-04-15 17:21:52,371:      pdf_renderer.py:  470: printSegment:   │  │  llm/langfuse_tracing.py                         │   │
+   DEBUG: 2026-04-15 17:21:52,371:      pdf_renderer.py:  470: printSegment:   │  │  (DUY NHẤT import langfuse SDK)                  │   │
+   DEBUG: 2026-04-15 17:21:52,372:      pdf_renderer.py:  470: printSegment:   │  └──────────────────────────────────────────────────┘   │
+   DEBUG: 2026-04-15 17:21:52,373:      pdf_renderer.py:  470: printSegment:   │  llm/cache.py ─── llm/prompts.py ─── llm/persona_ext   │
+   DEBUG: 2026-04-15 17:21:52,373:      pdf_renderer.py:  470: printSegment:   └─────────────────────────────────────────────────────────┘
+   DEBUG: 2026-04-15 17:21:52,374:      pdf_renderer.py:  470: printSegment: 3. Chi tiết từng module
+   DEBUG: 2026-04-15 17:21:52,375:      pdf_renderer.py:  470: printSegment: 3.1 Data Layer
+   DEBUG: 2026-04-15 17:21:52,376:      pdf_renderer.py:  470: printSegment: schemas/types.py
+   DEBUG: 2026-04-15 17:21:52,376:      pdf_renderer.py:  470: printSegment:  — Domain Dataclasses
+   DEBUG: 2026-04-15 17:21:52,377:      pdf_renderer.py:  470: printSegment: @dataclass
+   DEBUG: 2026-04-15 17:21:52,378:      pdf_renderer.py:  470: printSegment: class UserProfile:        # user_id, names, birth_year, job, city,
+   DEBUG: 2026-04-15 17:21:52,378:      pdf_renderer.py:  470: printSegment: lat/lng
+   DEBUG: 2026-04-15 17:21:52,379:      pdf_renderer.py:  470: printSegment: class StatusEvent:        # event_id, citizen_id, type, activity,
+   DEBUG: 2026-04-15 17:21:52,380:      pdf_renderer.py:  470: printSegment: sleep, env, timestamp
+   DEBUG: 2026-04-15 17:21:52,381:      pdf_renderer.py:  470: printSegment: class LocationPing:       # user_id, timestamp, lat/lng, city
+   DEBUG: 2026-04-15 17:21:52,385:      pdf_renderer.py:  470: printSegment: class PersonaPriors:      # mobility, health, social,
+   DEBUG: 2026-04-15 17:21:52,387:      pdf_renderer.py:  470: printSegment: risk_keywords, estimated_risk
+   DEBUG: 2026-04-15 17:21:52,389:      pdf_renderer.py:  470: printSegment: class CitizenRecord:      # profile + events[] + locations[] +
+   DEBUG: 2026-04-15 17:21:52,390:      pdf_renderer.py:  470: printSegment: persona_text + persona_priors
+   DEBUG: 2026-04-15 17:21:52,391:      pdf_renderer.py:  470: printSegment: class CitizenMemory:      # baseline/recent + drifts + persona_risk
+   DEBUG: 2026-04-15 17:21:52,391:      pdf_renderer.py:  470: printSegment: + verifier_notes
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: class RiskScoreResult:    # citizen_id, hard_rule, composite, flag,
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: confidence, reasons[]
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: data/loaders.py
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment:  — Đọc 4 nguồn dữ liệu
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: | Source | Format | Loader |
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: |--------|--------|--------|
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: status.csv
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment:  | CSV | 
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: load_status()
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment:  → 
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: StatusEvent[]
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: users.json
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment:  | JSON | 
+   DEBUG: 2026-04-15 17:21:52,392:      pdf_renderer.py:  470: printSegment: load_users()
+   DEBUG: 2026-04-15 17:21:52,407:      pdf_renderer.py:  470: printSegment:  → 
+   DEBUG: 2026-04-15 17:21:52,408:      pdf_renderer.py:  470: printSegment: UserProfile[]
+   DEBUG: 2026-04-15 17:21:52,409:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,409:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: locations.json
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment:  | JSON | 
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: load_locations()
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment:  → 
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: LocationPing[]
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: personas.md
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment:  | Markdown | 
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: load_personas()
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment:  → 
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: Dict[citizen_id, text]
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: data/joiner.py
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment:  — Ghép hồ sơ
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: Đầu vào
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: : 4 danh sách raw data
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: Đầu ra
+   DEBUG: 2026-04-15 17:21:52,410:      pdf_renderer.py:  470: printSegment: : 
+   DEBUG: 2026-04-15 17:21:52,425:      pdf_renderer.py:  470: printSegment: Dict[citizen_id, CitizenRecord]
+   DEBUG: 2026-04-15 17:21:52,425:      pdf_renderer.py:  470: printSegment: Xử lý
+   DEBUG: 2026-04-15 17:21:52,435:      pdf_renderer.py:  470: printSegment: : Group events/locations/persona theo citizen
+   DEBUG: 2026-04-15 17:21:52,436:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,436:      pdf_renderer.py:  470: printSegment: id, parse persona priors
+   DEBUG: 2026-04-15 17:21:52,437:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,438:      pdf_renderer.py:  470: printSegment: bằng regex (mobility, health, social status,
+   DEBUG: 2026-04-15 17:21:52,439:      pdf_renderer.py:  470: printSegment: risk keywords). Đếm risk keywords
+   DEBUG: 2026-04-15 17:21:52,440:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,440:      pdf_renderer.py:  470: printSegment: → estimated risk (0: low, 1-2: medium, 3+: high).
+   DEBUG: 2026-04-15 17:21:52,441:      pdf_renderer.py:  470: printSegment: 3.2 Feature Layer
+   DEBUG: 2026-04-15 17:21:52,443:      pdf_renderer.py:  470: printSegment: features/temporal_features.py
+   DEBUG: 2026-04-15 17:21:52,444:      pdf_renderer.py:  470: printSegment:  — 30+ features thời gian
+   DEBUG: 2026-04-15 17:21:52,445:      pdf_renderer.py:  470: printSegment: Phần lõi của hệ thống. Chia timeline thành:
+   DEBUG: 2026-04-15 17:21:52,446:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,448:      pdf_renderer.py:  470: printSegment: Baseline
+   DEBUG: 2026-04-15 17:21:52,450:      pdf_renderer.py:  470: printSegment:  (50% đầu) — trạng thái 
+   DEBUG: 2026-04-15 17:21:52,450:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,451:      pdf_renderer.py:  470: printSegment: bình thường
+   DEBUG: 2026-04-15 17:21:52,452:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,452:      pdf_renderer.py:  470: printSegment:  của công dân
+   DEBUG: 2026-04-15 17:21:52,453:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,453:      pdf_renderer.py:  470: printSegment: Recent
+   DEBUG: 2026-04-15 17:21:52,454:      pdf_renderer.py:  470: printSegment:  (30% cuối) — trạng thái hiện tại
+   DEBUG: 2026-04-15 17:21:52,455:      pdf_renderer.py:  470: printSegment: Linear regression slopes
+   DEBUG: 2026-04-15 17:21:52,456:      pdf_renderer.py:  470: printSegment:  — Phát hiện xu hướng dài hạn:
+   DEBUG: 2026-04-15 17:21:52,457:      pdf_renderer.py:  470: printSegment: def _slope(values):
+   DEBUG: 2026-04-15 17:21:52,458:      pdf_renderer.py:  470: printSegment:     """Hồi quy tuyến tính đơn giản, trả về hệ số góc."""
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment:     n = len(values)
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment:     x = range(n)
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment:     x_mean = (n - 1) / 2
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment:     y_mean = sum(values) / n
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment:     num = sum((xi - x_mean) * (yi - y_mean) for xi, yi in zip(x,
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: values))
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment:     den = sum((xi - x_mean) ** 2 for xi in x)
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment:     return num / den if den != 0 else 0.0
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: Wellbeing slope
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment:  — Chỉ số tổng hợp sức khỏe:
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: $$
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: text{wellbeing
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: slope} = 0.4 
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: times 
+   DEBUG: 2026-04-15 17:21:52,459:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,474:      pdf_renderer.py:  470: printSegment: text{activity
+   DEBUG: 2026-04-15 17:21:52,475:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: slope} + 0.3 
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: times 
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: text{sleep
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: slope} - 0.3 
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: times 
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: text{env
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: slope}$$
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: Giá trị âm = sức khỏe đang suy giảm.
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: Escalation events
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment:  — Các sự kiện y tế nghiêm trọng:
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: emergency visit
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: specialist consultation
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: follow-up assessment
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment: features/mobility_features.py
+   DEBUG: 2026-04-15 17:21:52,476:      pdf_renderer.py:  470: printSegment:  — 8 features di chuyển
+   DEBUG: 2026-04-15 17:21:52,491:      pdf_renderer.py:  470: printSegment: Haversine distance
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment:  — Khoảng cách great-circle:
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: $$d = 2R 
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: arcsin
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: left(
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: sqrt{
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: sin^2
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: left(
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: frac{
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: Delta
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,492:      pdf_renderer.py:  470: printSegment: phi}{2}
+   DEBUG: 2026-04-15 17:21:52,509:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: right) + 
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: cos
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: phi
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: 1 
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: cos
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: phi
+   DEBUG: 2026-04-15 17:21:52,510:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,525:      pdf_renderer.py:  470: printSegment: 2 
+   DEBUG: 2026-04-15 17:21:52,525:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: sin^2
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: left(
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: frac{
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: Delta
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: lambda}{2}
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: right)}
+   DEBUG: 2026-04-15 17:21:52,527:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,541:      pdf_renderer.py:  470: printSegment: right)$$
+   DEBUG: 2026-04-15 17:21:52,542:      pdf_renderer.py:  470: printSegment: Radius of Gyration
+   DEBUG: 2026-04-15 17:21:52,542:      pdf_renderer.py:  470: printSegment:  — Bán kính hoạt động:
+   DEBUG: 2026-04-15 17:21:52,542:      pdf_renderer.py:  470: printSegment: $$R
+   DEBUG: 2026-04-15 17:21:52,542:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,548:      pdf_renderer.py:  470: printSegment: g = 
+   DEBUG: 2026-04-15 17:21:52,548:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,550:      pdf_renderer.py:  470: printSegment: sqrt{
+   DEBUG: 2026-04-15 17:21:52,550:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,552:      pdf_renderer.py:  470: printSegment: frac{1}{N}
+   DEBUG: 2026-04-15 17:21:52,552:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,554:      pdf_renderer.py:  470: printSegment: sum
+   DEBUG: 2026-04-15 17:21:52,554:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,556:      pdf_renderer.py:  470: printSegment: {i=1}^{N} d
+   DEBUG: 2026-04-15 17:21:52,556:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,558:      pdf_renderer.py:  470: printSegment: i^2}$$
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: trong đó $d
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: i$ là khoảng cách từ điểm $i$ đến tâm trung bình.
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: Location entropy
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment:  — Đa dạng địa điểm (Shannon):
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: $$H = -
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: sum
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: {i} p
+   DEBUG: 2026-04-15 17:21:52,559:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,575:      pdf_renderer.py:  470: printSegment: i 
+   DEBUG: 2026-04-15 17:21:52,576:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,576:      pdf_renderer.py:  470: printSegment: log
+   DEBUG: 2026-04-15 17:21:52,576:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,576:      pdf_renderer.py:  470: printSegment: 2(p
+   DEBUG: 2026-04-15 17:21:52,576:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,576:      pdf_renderer.py:  470: printSegment: i)$$
+   DEBUG: 2026-04-15 17:21:52,576:      pdf_renderer.py:  470: printSegment: Mobility trend
+   DEBUG: 2026-04-15 17:21:52,576:      pdf_renderer.py:  470: printSegment:  — Xu hướng di chuyển:
+   DEBUG: 2026-04-15 17:21:52,585:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,585:      pdf_renderer.py:  470: printSegment: mobility_early
+   DEBUG: 2026-04-15 17:21:52,585:      pdf_renderer.py:  470: printSegment:  = khoảng cách trung bình nửa đầu
+   DEBUG: 2026-04-15 17:21:52,585:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,585:      pdf_renderer.py:  470: printSegment: mobility_late
+   DEBUG: 2026-04-15 17:21:52,593:      pdf_renderer.py:  470: printSegment:  = khoảng cách trung bình nửa sau
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment: mobility_trend = late - early
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment:  (âm = thu hẹp phạm vi, đáng lo)
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment: features/static_features.py
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment:  — 7 features tĩnh
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment: | Feature | Logic |
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment: |---------|-------|
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,596:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,608:      pdf_renderer.py:  470: printSegment: age_risk
+   DEBUG: 2026-04-15 17:21:52,609:      pdf_renderer.py:  470: printSegment:  | 0.0 (
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: <
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: 50), 0.1 (50-64), 0.25 (65-79), 0.4 (80+) |
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: job_risk
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: retired: 0.3, ride-share: 0.4, delivery: 0.3, restaurant: 0.2, default: 0.1 |
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: persona_risk_score
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment:  | low: 0.0,
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: medium: 0.3, high: 0.7 |
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: persona_health_declining
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment:  | 1.0 nếu health status = declining |
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,610:      pdf_renderer.py:  470: printSegment: persona_social_withdrawing
+   DEBUG: 2026-04-15 17:21:52,625:      pdf_renderer.py:  470: printSegment:  | 1.0 nếu social status = withdrawing |
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: 3.3 Memory Layer
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: memory/citizen_memory.py
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment:  — Bộ nhớ dọc (EHRAgent-inspired)
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: Mỗi công dân có file JSON riêng tại 
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: memory/citizen_memories/{ID}.json
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: Lưu: baseline vs recent cho mỗi metric +
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: drifts + persona risk + verifier notes.
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: Persist qua các lần chạy → hệ thống 
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: nhớ
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment:  trạng thái trước đó của công dân.
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: memory/reflection_store.py
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment:  — Bộ nhớ phản chiếu (Reflexion-inspired)
+   DEBUG: 2026-04-15 17:21:52,626:      pdf_renderer.py:  470: printSegment: Hai loại ghi chú:
+   DEBUG: 2026-04-15 17:21:52,641:      pdf_renderer.py:  470: printSegment:  1 
+   DEBUG: 2026-04-15 17:21:52,642:      pdf_renderer.py:  470: printSegment: Per-citizen
+   DEBUG: 2026-04-15 17:21:52,643:      pdf_renderer.py:  470: printSegment: : Lịch sử quyết định cho từng công dân
+   DEBUG: 2026-04-15 17:21:52,644:      pdf_renderer.py:  470: printSegment:  2 
+   DEBUG: 2026-04-15 17:21:52,645:      pdf_renderer.py:  470: printSegment: Global heuristics
+   DEBUG: 2026-04-15 17:21:52,645:      pdf_renderer.py:  470: printSegment:  (key 
+   DEBUG: 2026-04-15 17:21:52,646:      pdf_renderer.py:  470: printSegment: _global
+   DEBUG: 2026-04-15 17:21:52,647:      pdf_renderer.py:  470: printSegment: ): Kinh nghiệm rút ra, áp dụng chung
+   DEBUG: 2026-04-15 17:21:52,648:      pdf_renderer.py:  470: printSegment: Luồng hoạt động
+   DEBUG: 2026-04-15 17:21:52,649:      pdf_renderer.py:  470: printSegment: :
+   DEBUG: 2026-04-15 17:21:52,650:      pdf_renderer.py:  470: printSegment: Run N:   LLM verifier → decision + reasoning → add_reflection()
+   DEBUG: 2026-04-15 17:21:52,651:      pdf_renderer.py:  470: printSegment:                                                     │
+   DEBUG: 2026-04-15 17:21:52,652:      pdf_renderer.py:  470: printSegment:                                                     ▼
+   DEBUG: 2026-04-15 17:21:52,653:      pdf_renderer.py:  470: printSegment:          Reflection store ← new note (per-citizen + global heuristic)
+   DEBUG: 2026-04-15 17:21:52,655:      pdf_renderer.py:  470: printSegment: Run N+1: get_citizen_context() → last 3 citizen notes + last 5 global
+   DEBUG: 2026-04-15 17:21:52,656:      pdf_renderer.py:  470: printSegment: heuristics
+   DEBUG: 2026-04-15 17:21:52,659:      pdf_renderer.py:  470: printSegment:                                     │
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment:                                     ▼
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment:          → Đưa vào prompt LLM verifier → Quyết định tốt hơn
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment: 3.4 Risk Layer
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment: risk/rule_engine.py
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment:  — 4 Hard Rules
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment: Rules chạy trước, auto-flag với confidence=high:
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment: | Rule | Điều kiện | Lý do |
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment: |------|-----------|-------|
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,660:      pdf_renderer.py:  470: printSegment: | 1 | 
+   DEBUG: 2026-04-15 17:21:52,671:      pdf_renderer.py:  470: printSegment: escalation_count ≥ 2
+   DEBUG: 2026-04-15 17:21:52,671:      pdf_renderer.py:  470: printSegment:  | Nhiều sự kiện y tế nghiêm trọng |
+   DEBUG: 2026-04-15 17:21:52,671:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,673:      pdf_renderer.py:  470: printSegment: | 2 | 
+   DEBUG: 2026-04-15 17:21:52,675:      pdf_renderer.py:  470: printSegment: has_escalation AND activity_slope < -0.3
+   DEBUG: 2026-04-15 17:21:52,676:      pdf_renderer.py:  470: printSegment:  | Escalation + xu hướng giảm |
+   DEBUG: 2026-04-15 17:21:52,676:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,676:      pdf_renderer.py:  470: printSegment: | 3 | 
+   DEBUG: 2026-04-15 17:21:52,676:      pdf_renderer.py:  470: printSegment: last_activity <
+   DEBUG: 2026-04-15 17:21:52,676:      pdf_renderer.py:  470: printSegment: 25 AND last_sleep < 30
+   DEBUG: 2026-04-15 17:21:52,676:      pdf_renderer.py:  470: printSegment:  | Mức critical |
+   DEBUG: 2026-04-15 17:21:52,676:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,676:      pdf_renderer.py:  470: printSegment: | 4 | 
+   DEBUG: 2026-04-15 17:21:52,676:      pdf_renderer.py:  470: printSegment: same_day_max_events ≥ 2 AND escalation_count ≥ 1
+   DEBUG: 2026-04-15 17:21:52,689:      pdf_renderer.py:  470: printSegment: 
+   DEBUG: 2026-04-15 17:21:52,689:      pdf_renderer.py:  470: printSegment: | Dồn dập sự kiện |
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment: Nếu bất kỳ rule nào match → 
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment: hard_rule_triggered=True
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment: composite_score=1.0
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment: ,
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment: hệ thống KHÔNG gọi LLM cho case
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment: này.
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment: risk/scorer.py
+   DEBUG: 2026-04-15 17:21:52,692:      pdf_renderer.py:  470: printSegment:  — Composite Scoring đa lớp
+   DEBUG: 2026-04-15 17:21:52,704:      pdf_renderer.py:  470: printSegment: Layer 1
+   DEBUG: 2026-04-15 17:21:52,704:      pdf_renderer.py:  470: printSegment: : Hard rules (nếu match → return ngay)
+   DEBUG: 2026-04-15 17:21:52,706:      pdf_renderer.py:  470: printSegment: Layer 2
+   DEBUG: 2026-04-15 17:21:52,706:      pdf_renderer.py:  470: printSegment: : Composite score (0–1):
+   DEBUG: 2026-04-15 17:21:52,708:      pdf_renderer.py:  470: printSegment: $$
+   DEBUG: 2026-04-15 17:21:52,708:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,709:      pdf_renderer.py:  470: printSegment: text{score} = 
+   DEBUG: 2026-04-15 17:21:52,710:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,710:      pdf_renderer.py:  470: printSegment: sum
+   DEBUG: 2026-04-15 17:21:52,710:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,710:      pdf_renderer.py:  470: printSegment: {i} w
+   DEBUG: 2026-04-15 17:21:52,710:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,710:      pdf_renderer.py:  470: printSegment: i 
+   DEBUG: 2026-04-15 17:21:52,710:      pdf_renderer.py:  470: printSegment: \
+   DEBUG: 2026-04-15 17:21:52,710:      pdf_renderer.py:  470: printSegment: cdot c
+   DEBUG: 2026-04-15 17:21:52,710:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,721:      pdf_renderer.py:  470: printSegment: i$$
+   DEBUG: 2026-04-15 17:21:52,721:      pdf_renderer.py:  470: printSegment: | Component $c
+   DEBUG: 2026-04-15 17:21:52,723:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,723:      pdf_renderer.py:  470: printSegment: i$ | Weight $w
+   DEBUG: 2026-04-15 17:21:52,725:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,725:      pdf_renderer.py:  470: printSegment: i$ | Tính toán |
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: |-----------------|--------------|-----------|
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: activity_det
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment:  | 0.20 |
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: normalize(-activity
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: drift, 
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: 0, 30
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: ]
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: ) |
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: sleep_det
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment:  | 0.12 | normalize(-sleep
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: drift, 
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: 0, 20
+   DEBUG: 2026-04-15 17:21:52,726:      pdf_renderer.py:  470: printSegment: ]
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: ) |
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: env_inc
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment:  | 0.12 |
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: normalize(+env
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: drift, 
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: 0, 30
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: ]
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: ) |
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: slope_risk
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment:  | 0.15 | normalize(-activity
+   DEBUG: 2026-04-15 17:21:52,742:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,758:      pdf_renderer.py:  470: printSegment: slope, 
+   DEBUG: 2026-04-15 17:21:52,759:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment: 0, 2
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment: ]
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment: ) |
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment: esc_score
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment:  | 0.18 |
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment: min(escalation
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment: count / 3, 1.0) |
+   DEBUG: 2026-04-15 17:21:52,760:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,769:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,769:      pdf_renderer.py:  470: printSegment: freq_accel
+   DEBUG: 2026-04-15 17:21:52,769:      pdf_renderer.py:  470: printSegment:  | 0.05 | normalize(-event
+   DEBUG: 2026-04-15 17:21:52,771:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,771:      pdf_renderer.py:  470: printSegment: interval
+   DEBUG: 2026-04-15 17:21:52,771:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,773:      pdf_renderer.py:  470: printSegment: slope, 
+   DEBUG: 2026-04-15 17:21:52,773:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:52,773:      pdf_renderer.py:  470: printSegment: 0, 5
+   DEBUG: 2026-04-15 17:21:52,775:      pdf_renderer.py:  470: printSegment: ]
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: ) |
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: mob_contract
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: 
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: | 0.08 | normalize(-mobility
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: trend, 
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: 0, 5
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: ]
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: ) |
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,776:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,790:      pdf_renderer.py:  470: printSegment: persona_score
+   DEBUG: 2026-04-15 17:21:52,791:      pdf_renderer.py:  470: printSegment:  | 0.10 | low: 0 / medium: 0.3 / high: 0.7 |
+   DEBUG: 2026-04-15 17:21:52,791:      pdf_renderer.py:  470: printSegment: Layer 3
+   DEBUG: 2026-04-15 17:21:52,793:      pdf_renderer.py:  470: printSegment: : Decision thresholds:
+   DEBUG: 2026-04-15 17:21:52,795:      pdf_renderer.py:  470: printSegment: | Score range | Flag | Confidence |
+   DEBUG: 2026-04-15 17:21:52,795:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,795:      pdf_renderer.py:  470: printSegment: |-------------|------|------------|
+   DEBUG: 2026-04-15 17:21:52,795:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,795:      pdf_renderer.py:  470: printSegment: | ≥ 0.6 | True | medium |
+   DEBUG: 2026-04-15 17:21:52,795:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,795:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,795:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:52,803:      pdf_renderer.py:  470: printSegment: 0.3, 0.6) + persona
+   DEBUG: 2026-04-15 17:21:52,806:      pdf_renderer.py:  470: printSegment: declining/withdrawing | True | low |
+   DEBUG: 2026-04-15 17:21:52,806:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,808:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,808:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:52,809:      pdf_renderer.py:  470: printSegment: 0.3, 0.6) + persona ok | False | low |
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: <
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment:  0.3 | False | medium |
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: Boost
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment:  (edge case): 
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: NOT flagged AND activity_slope < -0.5 AND env_slope > 0.5 AND
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: last_activity < 35
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment:  → flag=True, confidence=low.
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: 3.5 Verification Layer
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: verification/verifier.py
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment:  — Deterministic Verification
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: Cho công dân đã flag
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: :
+   DEBUG: 2026-04-15 17:21:52,810:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,822:      pdf_renderer.py:  470: printSegment: Đếm multi-signal agreement (activity
+   DEBUG: 2026-04-15 17:21:52,822:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,822:      pdf_renderer.py:  470: printSegment: drift
+   DEBUG: 2026-04-15 17:21:52,824:      pdf_renderer.py:  470: printSegment: <
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment: -5, env
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment: drift>10, escalation≥1,
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment: activity
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment: slope
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment: <
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment: -0.3, persona
+   DEBUG: 2026-04-15 17:21:52,825:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,831:      pdf_renderer.py:  470: printSegment: declining, persona
+   DEBUG: 2026-04-15 17:21:52,831:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,831:      pdf_renderer.py:  470: printSegment: withdrawing)
+   DEBUG: 2026-04-15 17:21:52,833:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,833:      pdf_renderer.py:  470: printSegment: ≥ 3 signals → nâng confidence
+   DEBUG: 2026-04-15 17:21:52,833:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,835:      pdf_renderer.py:  470: printSegment: ≤ 1 signal AND không hard rule → bỏ flag (likely noise)
+   DEBUG: 2026-04-15 17:21:52,835:      pdf_renderer.py:  470: printSegment: Cho công dân chưa flag
+   DEBUG: 2026-04-15 17:21:52,835:      pdf_renderer.py:  470: printSegment: :
+   DEBUG: 2026-04-15 17:21:52,837:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,837:      pdf_renderer.py:  470: printSegment: Nếu persona declining + withdrawing + activity
+   DEBUG: 2026-04-15 17:21:52,837:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,839:      pdf_renderer.py:  470: printSegment: slope 
+   DEBUG: 2026-04-15 17:21:52,839:      pdf_renderer.py:  470: printSegment: <
+   DEBUG: 2026-04-15 17:21:52,839:      pdf_renderer.py:  470: printSegment:  -0.2 → flag (escalate)
+   DEBUG: 2026-04-15 17:21:52,841:      pdf_renderer.py:  470: printSegment: verification/borderline_selector.py
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment:  — Chọn ca cho LLM
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: 7 tiêu chí (xem phần Toolformer ở trên). Output: 
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: List[(citizen_id, reasons)]
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: verification/summary_builder.py
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment:  — Tóm tắt an toàn
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: Tạo dict chứa features tổng hợp để gửi cho LLM. 
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: Không chứa
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: :
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: Tên thật
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: Tọa độ GPS
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: Raw event data
+   DEBUG: 2026-04-15 17:21:52,842:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,861:      pdf_renderer.py:  470: printSegment: Thông tin nhận dạng cá nhân
+   DEBUG: 2026-04-15 17:21:52,863:      pdf_renderer.py:  470: printSegment: Chỉ chứa: age
+   DEBUG: 2026-04-15 17:21:52,863:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,866:      pdf_renderer.py:  470: printSegment: group, persona risk level, aggregated baselines/recent,
+   DEBUG: 2026-04-15 17:21:52,866:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,868:      pdf_renderer.py:  470: printSegment: slopes, escalation count, composite score,
+   DEBUG: 2026-04-15 17:21:52,868:      pdf_renderer.py:  470: printSegment: reflection context.
+   DEBUG: 2026-04-15 17:21:52,868:      pdf_renderer.py:  470: printSegment: verification/llm_verifier.py
+   DEBUG: 2026-04-15 17:21:52,870:      pdf_renderer.py:  470: printSegment:  — LLM Verification + Merge Policy
+   DEBUG: 2026-04-15 17:21:52,870:      pdf_renderer.py:  470: printSegment: Gọi LLM cho mỗi borderline case
+   DEBUG: 2026-04-15 17:21:52,872:      pdf_renderer.py:  470: printSegment:  → nhận JSON response:
+   DEBUG: 2026-04-15 17:21:52,872:      pdf_renderer.py:  470: printSegment: {
+   DEBUG: 2026-04-15 17:21:52,874:      pdf_renderer.py:  470: printSegment:   "recommendation": "flag",
+   DEBUG: 2026-04-15 17:21:52,876:      pdf_renderer.py:  470: printSegment:   "confidence": "medium",
+   DEBUG: 2026-04-15 17:21:52,876:      pdf_renderer.py:  470: printSegment:   "reasoning": "Consistent activity and sleep decline...",
+   DEBUG: 2026-04-15 17:21:52,876:      pdf_renderer.py:  470: printSegment:   "memory_note": "Citizens with gradual decline + retired
+   DEBUG: 2026-04-15 17:21:52,876:      pdf_renderer.py:  470: printSegment: status..."
+   DEBUG: 2026-04-15 17:21:52,876:      pdf_renderer.py:  470: printSegment: }
+   DEBUG: 2026-04-15 17:21:52,876:      pdf_renderer.py:  470: printSegment: Merge policy
+   DEBUG: 2026-04-15 17:21:52,876:      pdf_renderer.py:  470: printSegment:  (bảo toàn quyết định hard rule):
+   DEBUG: 2026-04-15 17:21:52,876:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,884:      pdf_renderer.py:  470: printSegment: Hard rule + confidence high → 
+   DEBUG: 2026-04-15 17:21:52,884:      pdf_renderer.py:  470: printSegment: KHÔNG
+   DEBUG: 2026-04-15 17:21:52,884:      pdf_renderer.py:  470: printSegment:  cho LLM ghi đè
+   DEBUG: 2026-04-15 17:21:52,884:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,884:      pdf_renderer.py:  470: printSegment: Borderline → LLM có thể nâng hoặc hạ flag
+   DEBUG: 2026-04-15 17:21:52,884:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-04-15 17:21:52,884:      pdf_renderer.py:  470: printSegment: LLM fail → giữ nguyên quyết định deterministic
+   DEBUG: 2026-04-15 17:21:52,890:      pdf_renderer.py:  470: printSegment: 3.6 LLM Layer — Kiến trúc tách biệt
+   DEBUG: 2026-04-15 17:21:52,892:      pdf_renderer.py:  470: printSegment: Nguyên tắc cốt lõi
+   DEBUG: 2026-04-15 17:21:52,893:      pdf_renderer.py:  470: printSegment: : Business logic KHÔNG import LangChain. LangChain chỉ tồn
+   DEBUG: 2026-04-15 17:21:52,894:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,894:      pdf_renderer.py:  470: printSegment: tại trong 1 file adapter duy nhất.
+   DEBUG: 2026-04-15 17:21:52,896:      pdf_renderer.py:  470: printSegment:    Business logic                LLM Abstraction             
+   DEBUG: 2026-04-15 17:21:52,896:      pdf_renderer.py:  470: printSegment: Adapters
+   DEBUG: 2026-04-15 17:21:52,897:      pdf_renderer.py:  470: printSegment: ┌─────────────────┐         ┌────────────────────┐      ┌──────────────────┐
+   DEBUG: 2026-04-15 17:21:52,898:      pdf_renderer.py:  470: printSegment: │ persona_extractor│────────▶│   llm/client.py    │──┬──▶│ openrouter_      │
+   DEBUG: 2026-04-15 17:21:52,899:      pdf_renderer.py:  470: printSegment: │ llm_verifier     │         │  complete(prompt)  │  │   │ langchain_client │
+   DEBUG: 2026-04-15 17:21:52,899:      pdf_renderer.py:  470: printSegment: └─────────────────┘         └────────────────────┘  │   │ (ChatOpenAI)     │
+   DEBUG: 2026-04-15 17:21:52,900:      pdf_renderer.py:  470: printSegment:                                                      │   └────────┬─────────┘
+   DEBUG: 2026-04-15 17:21:52,901:      pdf_renderer.py:  470: printSegment:                                                      │            │
+   DEBUG: 2026-04-15 17:21:52,902:      pdf_renderer.py:  470: printSegment:                                                      │   ┌────────▼─────────┐
+   DEBUG: 2026-04-15 17:21:52,903:      pdf_renderer.py:  470: printSegment:                                                      │   │
+   DEBUG: 2026-04-15 17:21:52,904:      pdf_renderer.py:  470: printSegment: langfuse_tracing  │
+   DEBUG: 2026-04-15 17:21:52,905:      pdf_renderer.py:  470: printSegment:                                                      │   │
+   DEBUG: 2026-04-15 17:21:52,906:      pdf_renderer.py:  470: printSegment: (CallbackHandler) │
+   DEBUG: 2026-04-15 17:21:52,907:      pdf_renderer.py:  470: printSegment:                                                      │   └──────────────────┘
+   DEBUG: 2026-04-15 17:21:52,908:      pdf_renderer.py:  470: printSegment:                                                      │
+   DEBUG: 2026-04-15 17:21:52,909:      pdf_renderer.py:  470: printSegment:                                                      └──▶ Direct HTTP
+   DEBUG: 2026-04-15 17:21:52,910:      pdf_renderer.py:  470: printSegment: (fallback)
+   DEBUG: 2026-04-15 17:21:52,911:      pdf_renderer.py:  470: printSegment: llm/client.py
+   DEBUG: 2026-04-15 17:21:52,911:      pdf_renderer.py:  470: printSegment:  — Router thông minh
+   DEBUG: 2026-04-15 17:21:52,913:      pdf_renderer.py:  470: printSegment: def complete(prompt, system, ..., trace_name) -> Optional[str]:
+   DEBUG: 2026-04-15 17:21:52,913:      pdf_renderer.py:  470: printSegment:     # 1. LLM disabled? → return None
+   DEBUG: 2026-04-15 17:21:52,913:      pdf_renderer.py:  470: printSegment:     # 2. Cache hit? → return cached
+   DEBUG: 2026-04-15 17:21:52,915:      pdf_renderer.py:  470: printSegment:     # 3. Tracing enabled? → route to LangChain adapter
+   DEBUG: 2026-04-15 17:21:52,915:      pdf_renderer.py:  470: printSegment:     # 4. LangChain failed? → fallback to direct HTTP
+   DEBUG: 2026-04-15 17:21:52,917:      pdf_renderer.py:  470: printSegment:     # 5. All retries failed? → return None
+   DEBUG: 2026-04-15 17:21:52,917:      pdf_renderer.py:  470: printSegment: Direct HTTP mode: retry với exponential backoff (2^attempt seconds),
+   DEBUG: 2026-04-15 17:21:52,917:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,919:      pdf_renderer.py:  470: printSegment: handle rate limiting (HTTP 429), timeout 30s.
+   DEBUG: 2026-04-15 17:21:52,919:      pdf_renderer.py:  470: printSegment: llm/openrouter_langchain_client.py
+   DEBUG: 2026-04-15 17:21:52,919:      pdf_renderer.py:  470: printSegment:  — LangChain Adapter
+   DEBUG: 2026-04-15 17:21:52,921:      pdf_renderer.py:  470: printSegment: File DUY NHẤT import 
+   DEBUG: 2026-04-15 17:21:52,921:      pdf_renderer.py:  470: printSegment: langchain_openai.ChatOpenAI
+   DEBUG: 2026-04-15 17:21:52,921:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-04-15 17:21:52,923:      pdf_renderer.py:  470: printSegment: def invoke(prompt, system, temperature, max_tokens, trace_name) ->
+   DEBUG: 2026-04-15 17:21:52,924:      pdf_renderer.py:  470: printSegment: Optional[str]:
+   DEBUG: 2026-04-15 17:21:52,925:      pdf_renderer.py:  470: printSegment:     model = ChatOpenAI(
+   DEBUG: 2026-04-15 17:21:52,925:      pdf_renderer.py:  470: printSegment:         model=cfg.OPENROUTER_MODEL,
+   DEBUG: 2026-04-15 17:21:52,928:      pdf_renderer.py:  470: printSegment:         openai_api_key=cfg.OPENROUTER_API_KEY,
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment:         openai_api_base="https://openrouter.ai/api/v1",
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment:     )
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment:     handler = create_callback_handler(session_id, trace_name)
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment:     config = {"callbacks": [handler], "metadata":
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment: {"langfuse_session_id": session_id}}
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment:     response = model.invoke([SystemMessage(...),
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment: HumanMessage(...)], config=config)
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment:     return response.content
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment: llm/langfuse_tracing.py
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment:  — Tracing Singleton
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment: File DUY NHẤT import 
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment: langfuse
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment:  SDK
+   DEBUG: 2026-04-15 17:21:52,929:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-04-15 17:21:52,941:      pdf_renderer.py:  470: printSegment: | Function | Mô tả |
+   DEBUG: 2026-04-15 17:21:52,942:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,942:      pdf_renderer.py:  470: printSegment: |----------|-------|
+   DEBUG: 2026-04-15 17:21:52,943:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,943:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,944:      pdf_renderer.py:  470: printSegment: generate_session_id()
+   DEBUG: 2026-04-15 17:21:52,944:      pdf_renderer.py:  470: printSegment:  | 
+   DEBUG: 2026-04-15 17:21:52,944:      pdf_renderer.py:  470: printSegment: {TEAM_NAME}-{ULID}
+   DEBUG: 2026-04-15 17:21:52,945:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:52,945:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,946:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,946:      pdf_renderer.py:  470: printSegment: get_langfuse_client()
+   DEBUG: 2026-04-15 17:21:52,948:      pdf_renderer.py:  470: printSegment:  | Singleton Langfuse instance |
+   DEBUG: 2026-04-15 17:21:52,948:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,948:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,949:      pdf_renderer.py:  470: printSegment: create_callback_handler()
+   DEBUG: 2026-04-15 17:21:52,949:      pdf_renderer.py:  470: printSegment:  | 
+   DEBUG: 2026-04-15 17:21:52,950:      pdf_renderer.py:  470: printSegment: CallbackHandler
+   DEBUG: 2026-04-15 17:21:52,950:      pdf_renderer.py:  470: printSegment:  cho LangChain |
+   DEBUG: 2026-04-15 17:21:52,950:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,952:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,952:      pdf_renderer.py:  470: printSegment: init_session()
+   DEBUG: 2026-04-15 17:21:52,953:      pdf_renderer.py:  470: printSegment:  | Tạo session ID mới |
+   DEBUG: 2026-04-15 17:21:52,953:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,954:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,954:      pdf_renderer.py:  470: printSegment: get_session_id()
+   DEBUG: 2026-04-15 17:21:52,955:      pdf_renderer.py:  470: printSegment:  | Lấy
+   DEBUG: 2026-04-15 17:21:52,956:      pdf_renderer.py:  470: printSegment: session ID hiện tại |
+   DEBUG: 2026-04-15 17:21:52,956:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,957:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,957:      pdf_renderer.py:  470: printSegment: flush()
+   DEBUG: 2026-04-15 17:21:52,958:      pdf_renderer.py:  470: printSegment:  | Gửi hết pending traces |
+   DEBUG: 2026-04-15 17:21:52,958:      pdf_renderer.py:  470: printSegment: Lazy imports
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: : 
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: langfuse
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment:  và 
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: ulid
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment:  được import lazy → nếu thiếu package,
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: hệ thống vẫn chạy được (graceful degradation).
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: llm/cache.py
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment:  — File-based Cache
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: Key: 
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: SHA256(model + "|" + system + "|" + prompt)[:24]
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: Mỗi cached response = 1 file JSON tại 
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: memory/llm_cache/{hash}.json
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: Tránh gọi LLM lặp lại cho cùng input — tiết kiệm chi
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: phí và thời gian.
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: llm/prompts.py
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment:  — 4 Prompt Templates
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: | Template | Mục đích |
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,960:      pdf_renderer.py:  470: printSegment: |----------|---------|
+   DEBUG: 2026-04-15 17:21:52,975:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: PERSONA_EXTRACTION
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment:  | Parse persona markdown → structured JSON |
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: BORDERLINE_VERIFICATION
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment:  | Quyết định flag/no
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: _
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: flag cho borderline case |
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: REFLECTION_NOTE
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment:  | Extract
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: heuristic từ reasoning |
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:52,976:      pdf_renderer.py:  470: printSegment: EXPLANATION
+   DEBUG: 2026-04-15 17:21:52,992:      pdf_renderer.py:  470: printSegment:  | Giải thích quyết định (reporting) |
+   DEBUG: 2026-04-15 17:21:52,992:      pdf_renderer.py:  470: printSegment: 3.7 Langfuse Tracing — Luồng hoàn chỉnh
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment: pipelines/run_phase2.py
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment:     │
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment:     ├── init_session()                      ← Tạo session_id:
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment: "VNBrain2-{ULID}"
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment:     │
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment:     ├── run_pipeline(level_1, session_id)
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment:     │       │
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment:     │       ├── persona_extractor.extract()
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment:     │       │       └── client.complete(trace_name="persona-extraction")
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment:     │       │               └── langchain_client.invoke()
+   DEBUG: 2026-04-15 17:21:52,994:      pdf_renderer.py:  470: printSegment:     │       │                       └── CallbackHandler(session_id) ──▶
+   DEBUG: 2026-04-15 17:21:53,004:      pdf_renderer.py:  470: printSegment: Langfuse
+   DEBUG: 2026-04-15 17:21:53,004:      pdf_renderer.py:  470: printSegment:     │       │
+   DEBUG: 2026-04-15 17:21:53,004:      pdf_renderer.py:  470: printSegment:     │       ├── llm_verifier.verify()
+   DEBUG: 2026-04-15 17:21:53,004:      pdf_renderer.py:  470: printSegment:     │       │       └──
+   DEBUG: 2026-04-15 17:21:53,004:      pdf_renderer.py:  470: printSegment: client.complete(trace_name="borderline-verification")
+   DEBUG: 2026-04-15 17:21:53,004:      pdf_renderer.py:  470: printSegment:     │       │               └── langchain_client.invoke()
+   DEBUG: 2026-04-15 17:21:53,008:      pdf_renderer.py:  470: printSegment:     │       │                       └── CallbackHandler(session_id) ──▶
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment: Langfuse
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     │       │
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     │       └── _save_run_metadata(session_id, ...)
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     │
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     ├── run_pipeline(level_2, session_id)   ← Cùng session_id
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     │       └── ...
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     │
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     ├── run_pipeline(level_3, session_id)   ← Cùng session_id
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     │       └── ...
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     │
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:     └── flush_traces()                      ← Gửi hết traces cho Langfuse
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment: Run metadata
+   DEBUG: 2026-04-15 17:21:53,011:      pdf_renderer.py:  470: printSegment:  được lưu tại 
+   DEBUG: 2026-04-15 17:21:53,025:      pdf_renderer.py:  470: printSegment: outputs/runs/run_metadata.json
+   DEBUG: 2026-04-15 17:21:53,026:      pdf_renderer.py:  470: printSegment: :
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment: [
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:   {
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:     "timestamp": "2026-04-15T10:30:00.123456",
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:     "session_id": "VNBrain2-01JSHP7K...",
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:     "level": "level_1",
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:     "llm_enabled": true,
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:     "tracing_enabled": true,
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:     "llm_calls": 8,
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:     "citizens_total": 50,
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:     "citizens_flagged": 7,
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:     "flagged_ids": ["AXWRAMKB", "DBJFADVJ", ...]
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:   }
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment: ]
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment: 4. Luồng dữ liệu end-to-end
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment: 4.1 Phase 1 (Deterministic)
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment: status.csv ──┐
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment: users.json ──┤                 ┌─────────────┐      ┌───────────┐
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment: locations.json┤──▶ join_data ──▶│  43+ feats  │──▶──│  scoring  │
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment: personas.md ──┘    (CitizenRec) │  per citizen │     │ hard rules│
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:                                 └──────┬──────┘     │ composite │
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:                                        │            └─────┬─────┘
+   DEBUG: 2026-04-15 17:21:53,027:      pdf_renderer.py:  470: printSegment:                                   build_memory            │
+   DEBUG: 2026-04-15 17:21:53,042:      pdf_renderer.py:  470: printSegment:                                        │            ┌─────▼─────┐
+   DEBUG: 2026-04-15 17:21:53,043:      pdf_renderer.py:  470: printSegment:                                   save to disk      │  verify   │
+   DEBUG: 2026-04-15 17:21:53,043:      pdf_renderer.py:  470: printSegment:                                                     │ consistency│
+   DEBUG: 2026-04-15 17:21:53,043:      pdf_renderer.py:  470: printSegment:                                                     └─────┬─────┘
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment:                                                           │
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment:                                                     flagged IDs
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment:                                                           │
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment:                                                   submission.txt
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment: 4.2 Phase 2 (LLM-Assisted)
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment: Phase 1 flow
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment:       │
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment:       ▼
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment: ┌───────────────┐    ┌──────────────┐    ┌───────────────┐
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment: │ Persona LLM   │    │  Borderline  │    │  LLM Verifier │
+   DEBUG: 2026-04-15 17:21:53,047:      pdf_renderer.py:  470: printSegment: │ (or heuristic)│    │  Selector    │    │  (per case)   │
+   DEBUG: 2026-04-15 17:21:53,058:      pdf_renderer.py:  470: printSegment: └───────┬───────┘    └──────┬───────┘    └───────┬───────┘
+   DEBUG: 2026-04-15 17:21:53,060:      pdf_renderer.py:  470: printSegment:         │                   │                     │
+   DEBUG: 2026-04-15 17:21:53,060:      pdf_renderer.py:  470: printSegment:         ▼                   ▼                     ▼
+   DEBUG: 2026-04-15 17:21:53,060:      pdf_renderer.py:  470: printSegment:   persona_profiles    borderline_cases     verifier_results
+   DEBUG: 2026-04-15 17:21:53,060:      pdf_renderer.py:  470: printSegment:         │                   │                     │
+   DEBUG: 2026-04-15 17:21:53,060:      pdf_renderer.py:  470: printSegment:         └───────────────────┴─────────────────────┘
+   DEBUG: 2026-04-15 17:21:53,060:      pdf_renderer.py:  470: printSegment:                             │
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:                       ┌─────▼──────┐
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:                       │   MERGE    │
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:                       │ + reflect  │
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:                       └─────┬──────┘
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:                             │
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:                       flagged IDs
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:                             │
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:                       submission.txt
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:                       run_metadata.json
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment: 5. Fallback 
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment: &
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:  Graceful Degradation
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment: Hệ thống được thiết kế để KHÔNG BAO GIỜ crash do thiếu LLM:
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment: | Tình huống | Hành vi |
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment: |------------|---------|
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:53,065:      pdf_renderer.py:  470: printSegment: --no-llm
+   DEBUG: 2026-04-15 17:21:53,075:      pdf_renderer.py:  470: printSegment:  flag | Phase 1 thuần túy, không gọi LLM |
+   DEBUG: 2026-04-15 17:21:53,076:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:53,077:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:53,078:      pdf_renderer.py:  470: printSegment: LLM_ENABLED=false
+   DEBUG: 2026-04-15 17:21:53,079:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:53,080:      pdf_renderer.py:  470: printSegment: Tương tự 
+   DEBUG: 2026-04-15 17:21:53,080:      pdf_renderer.py:  470: printSegment: --no-llm
+   DEBUG: 2026-04-15 17:21:53,080:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-04-15 17:21:53,082:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:53,082:      pdf_renderer.py:  470: printSegment: | Thiếu 
+   DEBUG: 2026-04-15 17:21:53,082:      pdf_renderer.py:  470: printSegment: OPENROUTER_API_KEY
+   DEBUG: 2026-04-15 17:21:53,082:      pdf_renderer.py:  470: printSegment:  | Log warning, return None, dùng heuristic |
+   DEBUG: 2026-04-15 17:21:53,082:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:53,085:      pdf_renderer.py:  470: printSegment: | LLM timeout / rate
+   DEBUG: 2026-04-15 17:21:53,085:      pdf_renderer.py:  470: printSegment: limit | Retry 3 lần, backoff, rồi fallback |
+   DEBUG: 2026-04-15 17:21:53,085:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:53,085:      pdf_renderer.py:  470: printSegment: | LLM trả JSON sai format | Log warning, giữ quyết định deterministic |
+   DEBUG: 2026-04-15 17:21:53,085:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:53,085:      pdf_renderer.py:  470: printSegment: | Thiếu Langfuse
+   DEBUG: 2026-04-15 17:21:53,085:      pdf_renderer.py:  470: printSegment: keys | Tracing tắt, LLM vẫn chạy qua direct HTTP |
+   DEBUG: 2026-04-15 17:21:53,085:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:53,085:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:53,092:      pdf_renderer.py:  470: printSegment: langfuse
+   DEBUG: 2026-04-15 17:21:53,093:      pdf_renderer.py:  470: printSegment:  package thiếu | Log warning, chạy không tracing |
+   DEBUG: 2026-04-15 17:21:53,093:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-04-15 17:21:53,093:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-04-15 17:21:53,095:      pdf_renderer.py:  470: printSegment: langchain
+   DEBUG: 2026-04-15 17:21:53,095:      pdf_renderer.py:  470: printSegment:  package thiếu | Fallback sang direct HTTP requests |
+   DEBUG: 2026-04-15 17:21:53,096:      pdf_renderer.py:  470: printSegment: 6. Tài liệu tham khảo (Papers)
+   DEBUG: 2026-04-15 17:21:53,097:      pdf_renderer.py:  470: printSegment:  1 
+   DEBUG: 2026-04-15 17:21:53,097:      pdf_renderer.py:  470: printSegment: ReWOO
+   DEBUG: 2026-04-15 17:21:53,097:      pdf_renderer.py:  470: printSegment: : Xu, B., et al. (2023). 
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment: ReWOO: Decoupling Reasoning from Observations for Efficient
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment: Augmented Language Models.
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment:  arXiv:2305.18323.
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment:  2 
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment: ReAct
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment: : Yao, S., et al. (2023). 
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,100:      pdf_renderer.py:  470: printSegment: ReAct: Synergizing Reasoning and Acting in Language Models.
+   DEBUG: 2026-04-15 17:21:53,109:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,110:      pdf_renderer.py:  470: printSegment: 
+   DEBUG: 2026-04-15 17:21:53,110:      pdf_renderer.py:  470: printSegment: ICLR 2023. arXiv:2210.03629.
+   DEBUG: 2026-04-15 17:21:53,111:      pdf_renderer.py:  470: printSegment:  3 
+   DEBUG: 2026-04-15 17:21:53,111:      pdf_renderer.py:  470: printSegment: Reflexion
+   DEBUG: 2026-04-15 17:21:53,112:      pdf_renderer.py:  470: printSegment: : Shinn, N., et al. (2023). 
+   DEBUG: 2026-04-15 17:21:53,113:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,114:      pdf_renderer.py:  470: printSegment: Reflexion: Language Agents with Verbal Reinforcement
+   DEBUG: 2026-04-15 17:21:53,114:      pdf_renderer.py:  470: printSegment: Learning.
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment:  NeurIPS 2023. arXiv:2303.11366.
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment:  4 
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment: EHRAgent
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment: : Shi, W., et al. (2024). 
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment: EHRAgent: Code Empowers Large Language Models for
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment: Few-shot Complex Tabular Reasoning on Electronic Health Records.
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment:  arXiv:2401.07128.
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment:  5 
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment: Toolformer
+   DEBUG: 2026-04-15 17:21:53,115:      pdf_renderer.py:  470: printSegment: : Schick, T., et al. (2023). 
+   DEBUG: 2026-04-15 17:21:53,125:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,126:      pdf_renderer.py:  470: printSegment: Toolformer: Language Models Can Teach Themselves to
+   DEBUG: 2026-04-15 17:21:53,128:      pdf_renderer.py:  470: printSegment: Use Tools.
+   DEBUG: 2026-04-15 17:21:53,129:      pdf_renderer.py:  470: printSegment: "
+   DEBUG: 2026-04-15 17:21:53,129:      pdf_renderer.py:  470: printSegment:  NeurIPS 2023. arXiv:2302.04761.
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 0, [1, 'Kiến Trúc Hệ Thống MirrorLife — Chi Tiết', 1, 68.0]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 1, [2, '1. Nền tảng lý thuyết — 5 Paper', 1, 136.0]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 2, [3, '1.1 ReWOO — Reasoning Without Observation (Xu et al., 2023)', 1, 169.20000000000002]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 3, [3, '1.2 ReAct — Reasoning and Acting (Yao et al., 2023)', 1, 426.0]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 4, [3, '1.3 Reflexion — Self-Reflecting Agents (Shinn et al., 2023)', 2, 140.4]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 5, [3, '1.4 EHRAgent — Electronic Health Record Agent (Shi et al., 2024)', 2, 679.1999999999999]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 6, [3, '1.5 Toolformer — LLM Decides When to Use Tools (Schick et al., 2023)', 4, 116.4]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 7, [2, '2. Kiến trúc tổng thể', 4, 697.5999999999999]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 8, [2, '3. Chi tiết từng module', 6, 368.8]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 9, [3, '3.1 Data Layer', 6, 402.0]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 10, [4, 'schemas/types.py', 6, 430.4]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 11, [4, 'data/loaders.py', 6, 634.4]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 12, [4, 'data/joiner.py', 7, 74.0]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 13, [3, '3.2 Feature Layer', 7, 164.4]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 14, [4, 'features/temporal_features.py', 7, 192.8]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 15, [4, 'features/mobility_features.py', 7, 552.8]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 16, [4, 'features/static_features.py', 8, 134.0]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 17, [3, '3.3 Memory Layer', 8, 212.4]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 18, [4, 'memory/citizen_memory.py', 8, 240.8]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 19, [4, 'memory/reflection_store.py', 8, 312.8]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 20, [3, '3.4 Risk Layer', 8, 529.1999999999999]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 21, [4, 'risk/rule_engine.py', 8, 557.5999999999999]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 22, [4, 'risk/scorer.py', 8, 683.5999999999999]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 23, [3, '3.5 Verification Layer', 9, 266.4]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 24, [4, 'verification/verifier.py', 9, 294.79999999999995]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 25, [4, 'verification/borderline_selector.py', 9, 438.79999999999995]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 26, [4, 'verification/summary_builder.py', 9, 480.79999999999995]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 27, [4, 'verification/llm_verifier.py', 9, 612.8]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 28, [3, '3.6 LLM Layer — Kiến trúc tách biệt', 10, 170.4]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 29, [4, 'llm/client.py', 10, 432.8]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 30, [4, 'llm/openrouter_langchain_client.py', 10, 558.8]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 31, [4, 'llm/langfuse_tracing.py', 11, 128.0]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 32, [4, 'llm/cache.py', 11, 242.0]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 33, [4, 'llm/prompts.py', 11, 314.0]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 34, [3, '3.7 Langfuse Tracing — Luồng hoàn chỉnh', 11, 380.4]
+   DEBUG: 2026-04-15 17:21:53,130:      pdf_renderer.py:   53: 35, [2, '4. Luồng dữ liệu end-to-end', 12, 326.8]
+   DEBUG: 2026-04-15 17:21:53,131:      pdf_renderer.py:   53: 36, [3, '4.1 Phase 1 (Deterministic)', 12, 360.0]
+   DEBUG: 2026-04-15 17:21:53,131:      pdf_renderer.py:   53: 37, [3, '4.2 Phase 2 (LLM-Assisted)', 12, 580.8]
+   DEBUG: 2026-04-15 17:21:53,131:      pdf_renderer.py:   53: 38, [2, '5. Fallback ', 13, 260.8]
+   DEBUG: 2026-04-15 17:21:53,131:      pdf_renderer.py:   53: 39, [2, '6. Tài liệu tham khảo (Papers)', 13, 390.40000000000003]

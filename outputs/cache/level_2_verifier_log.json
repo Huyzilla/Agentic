@@ -1,0 +1,138 @@
+{
+  "BONIFJME": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0916,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.092"
+    ]
+  },
+  "DQQTUJMK": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.1408,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.141"
+    ]
+  },
+  "ETGUMXJD": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.1613,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.161"
+    ]
+  },
+  "FLDORAQE": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.1087,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.109"
+    ]
+  },
+  "GGGZNWZD": {
+    "flag": true,
+    "confidence": "high",
+    "composite_score": 1.0,
+    "hard_rule": true,
+    "reasons": [
+      "[HARD RULE] Multiple escalation events (3); Escalation event + activity slope=-3.26; Critical levels: activity=21, sleep=20"
+    ]
+  },
+  "GPXWMDDO": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0007,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.001"
+    ]
+  },
+  "IGKMHDGI": {
+    "flag": true,
+    "confidence": "high",
+    "composite_score": 1.0,
+    "hard_rule": true,
+    "reasons": [
+      "[HARD RULE] Multiple escalation events (3); Escalation event + activity slope=-3.05; Crisis clustering: 2 events same day + escalations"
+    ]
+  },
+  "JYEAPNDE": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0428,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.043",
+      "[LLM-VERIFY] confirmed no_flag: Despite environmental decline, the patient's activity and sleep are stable, and mobility is increasing, suggesting they are currently managing well at home."
+    ]
+  },
+  "KIJIPGYX": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0821,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.082"
+    ]
+  },
+  "OKJSZSSW": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0559,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.056"
+    ]
+  },
+  "QOHAQRQI": {
+    "flag": true,
+    "confidence": "high",
+    "composite_score": 1.0,
+    "hard_rule": true,
+    "reasons": [
+      "[HARD RULE] Multiple escalation events (5); Escalation event + activity slope=-2.97; Crisis clustering: 2 events same day + escalations"
+    ]
+  },
+  "RMYCVSOK": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.01,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.010"
+    ]
+  },
+  "TGUUITBW": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0256,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.026"
+    ]
+  },
+  "UEAPYAVH": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0928,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.093"
+    ]
+  },
+  "UGACLBDX": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.08,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.080"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "DCGGXUWF": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.1864,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.186"
+    ]
+  },
+  "IAFGUHCK": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0674,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.067"
+    ]
+  },
+  "IXTDRHTR": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0329,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.033"
+    ]
+  },
+  "RFLFWVQA": {
+    "flag": false,
+    "confidence": "medium",
+    "composite_score": 0.0487,
+    "hard_rule": false,
+    "reasons": [
+      "Low risk score 0.049"
+    ]
+  },
+  "WNACROYX": {
+    "flag": true,
+    "confidence": "high",
+    "composite_score": 1.0,
+    "hard_rule": true,
+    "reasons": [
+      "[HARD RULE] Multiple escalation events (6); Escalation event + activity slope=-3.92; Critical levels: activity=17, sleep=20"
+    ]
+  }
+}

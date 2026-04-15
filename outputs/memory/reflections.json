@@ -1,0 +1,51 @@
+{
+  "JYEAPNDE": [
+    {
+      "timestamp": "2026-04-16T00:08:25.800246",
+      "level": "level_2",
+      "decision": "no_flag",
+      "confidence": "medium",
+      "borderline_reason": "persona vulnerability=high but not flagged",
+      "reasoning": "While the patient is elderly and has arthritis, their activity and sleep are stable, and their mobility trend is positive, suggesting they are managing well at home.",
+      "source": "llm_verified"
+    },
+    {
+      "timestamp": "2026-04-16T00:21:08.468503",
+      "level": "level_2",
+      "decision": "no_flag",
+      "confidence": "medium",
+      "borderline_reason": "persona vulnerability=high but not flagged",
+      "reasoning": "Despite the patient's age, arthritis, and environmental decline, their activity and sleep are stable, and mobility is increasing, suggesting they are currently managing well.",
+      "source": "llm_verified"
+    },
+    {
+      "timestamp": "2026-04-16T00:21:22.560802",
+      "level": "level_2",
+      "decision": "no_flag",
+      "confidence": "medium",
+      "borderline_reason": "persona vulnerability=high but not flagged",
+      "reasoning": "Despite environmental decline, the patient's activity and sleep are stable, and mobility is increasing, suggesting they are currently managing well at home.",
+      "source": "llm_verified"
+    }
+  ],
+  "_global": [
+    {
+      "timestamp": "2026-04-16T00:08:25.800246",
+      "level": "level_2",
+      "heuristic": "Consider flagging elderly patients with high persona risk if they exhibit declining activity, sleep, or mobility, especially with environmental stressors.",
+      "derived_from": "JYEAPNDE"
+    },
+    {
+      "timestamp": "2026-04-16T00:21:08.468503",
+      "level": "level_2",
+      "heuristic": "Stable activity, sleep, and increasing mobility can outweigh environmental decline in elderly patients with arthritis when determining flag necessity.",
+      "derived_from": "JYEAPNDE"
+    },
+    {
+      "timestamp": "2026-04-16T00:21:22.560802",
+      "level": "level_2",
+      "heuristic": "Stable activity, sleep, and increasing mobility can outweigh environmental decline in elderly patients with arthritis when determining flag necessity.",
+      "derived_from": "JYEAPNDE"
+    }
+  ]
+}

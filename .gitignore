@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+memory/citizen_memories/
+memory/llm_cache/
+memory/reflections/
+outputs/*.txt
+_pdf_text.txt
+*.egg-info/
+.pytest_cache/
+notebooks/.ipynb_checkpoints/
