@@ -1,14 +1,36 @@
 # LLM model configuration for OpenRouter
+# Reasoning chain: borderline verification tries primary, then fallback_1, then fallback_2
+reasoning:
+  primary:
+    model_name: "google/gemini-2.5-pro"
+    max_tokens: 500
+    temperature: 0.1
+  fallback_1:
+    model_name: "qwen/qwen3.5-397b-a17b"
+    max_tokens: 500
+    temperature: 0.1
+  fallback_2:
+    model_name: "deepseek/deepseek-chat"
+    max_tokens: 500
+    temperature: 0.1
+
+# Persona extraction: LLM only when code parser confidence is low (cheap model)
+extraction_fallback:
+  model_name: "google/gemini-2.5-flash-lite"
+  max_tokens: 400
+  temperature: 0.05
+
+# Legacy single-model defaults (used when OPENROUTER_MODEL env is not set for generic calls)
 default_model:
   provider: openrouter
-  model_name: "google/gemini-2.0-flash-001"
+  model_name: "google/gemini-2.5-flash"
   max_rpm: 30
   max_tokens: 500
   temperature: 0.1
 
 fallback_model:
   provider: openrouter
-  model_name: "google/gemini-2.0-flash-001"
+  model_name: "deepseek/deepseek-chat"
   max_rpm: 60
   max_tokens: 300
   temperature: 0.1
@@ -36,7 +58,7 @@ features:
 
 # Phase 2 settings
 phase2:
-  enable_persona_llm: true        # Use LLM for persona extraction
+  enable_persona_llm: true        # Allow LLM fallback when code parser confidence is low
   enable_llm_verifier: true       # Use LLM for borderline verification
   enable_reflection_memory: true  # Persist reflection notes across runs
   borderline_margin: 0.15         # |score - threshold| <= margin → borderline

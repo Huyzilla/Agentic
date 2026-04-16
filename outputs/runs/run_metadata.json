@@ -151,5 +151,18 @@
     "flagged_ids": [
       "WNACROYX"
     ]
+  },
+  {
+    "timestamp": "2026-04-16T16:59:02.605047",
+    "session_id": "VNBrain2-9868487204AB4AC1AE936392D8",
+    "level": "level_1",
+    "llm_enabled": false,
+    "tracing_enabled": false,
+    "llm_calls": 0,
+    "citizens_total": 5,
+    "citizens_flagged": 1,
+    "flagged_ids": [
+      "WNACROYX"
+    ]
   }
 ]

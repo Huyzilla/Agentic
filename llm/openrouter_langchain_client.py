@@ -4,46 +4,19 @@ This is the ONLY module in the project that imports LangChain.
 
 Purpose: enable Langfuse tracing via LangChain callbacks while keeping
 the rest of the codebase LangChain-free.
+
+Creates a ChatOpenAI instance per invoke so temperature, max_tokens, and
+structured output match each call (tracing + OpenRouter).
 """
 from __future__ import annotations
 
-from typing import Optional
+from typing import Any, Optional
 
 import config as cfg
 from config import get_logger
 from llm.langfuse_tracing import create_callback_handler, get_session_id
 
 log = get_logger(__name__)
-
-# Lazy singleton
-_chat_model = None
-
-
-def _get_chat_model():
-    """Lazy-init ChatOpenAI pointing at OpenRouter."""
-    global _chat_model
-    if _chat_model is not None:
-        return _chat_model
-
-    try:
-        from langchain_openai import ChatOpenAI
-    except ImportError:
-        log.warning("langchain-openai not installed — LangChain adapter unavailable")
-        return None
-
-    try:
-        _chat_model = ChatOpenAI(
-            model=cfg.OPENROUTER_MODEL,
-            openai_api_key=cfg.OPENROUTER_API_KEY,
-            openai_api_base="https://openrouter.ai/api/v1",
-            temperature=cfg.LLM_TEMPERATURE,
-            max_tokens=cfg.LLM_MAX_TOKENS,
-        )
-        log.info("LangChain ChatOpenAI adapter initialized (model=%s)", cfg.OPENROUTER_MODEL)
-        return _chat_model
-    except Exception as e:
-        log.warning("Failed to init ChatOpenAI: %s", e)
-        return None
 
 
 def invoke(
@@ -52,46 +25,64 @@ def invoke(
     temperature: Optional[float] = None,
     max_tokens: Optional[int] = None,
     trace_name: str = "llm-call",
+    *,
+    model: Optional[str] = None,
+    json_schema: Optional[dict[str, Any]] = None,
 ) -> Optional[str]:
     """
     Invoke LLM via LangChain ChatOpenAI + Langfuse tracing.
     Returns response text or None on failure.
     """
-    model = _get_chat_model()
-    if model is None:
+    try:
+        from langchain_openai import ChatOpenAI
+    except ImportError:
+        log.warning("langchain-openai not installed — LangChain adapter unavailable")
         return None
 
-    # Build messages
+    model_name = model or cfg.OPENROUTER_MODEL
+    temp = temperature if temperature is not None else cfg.LLM_TEMPERATURE
+    mt = max_tokens if max_tokens is not None else cfg.LLM_MAX_TOKENS
+
+    chat_kwargs: dict[str, Any] = {
+        "model": model_name,
+        "openai_api_key": cfg.OPENROUTER_API_KEY,
+        "openai_api_base": "https://openrouter.ai/api/v1",
+        "temperature": temp,
+        "max_tokens": mt,
+    }
+    if json_schema is not None:
+        chat_kwargs["model_kwargs"] = {
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": json_schema,
+            },
+        }
+
+    try:
+        chat = ChatOpenAI(**chat_kwargs)
+    except Exception as e:
+        log.warning("Failed to init ChatOpenAI: %s", e)
+        return None
+
     from langchain_core.messages import SystemMessage, HumanMessage
+
     messages = [SystemMessage(content=system), HumanMessage(content=prompt)]
 
-    # Override params if provided
-    invoke_kwargs = {}
-    if temperature is not None or max_tokens is not None:
-        model_kwargs = {}
-        if temperature is not None:
-            model_kwargs["temperature"] = temperature
-        if max_tokens is not None:
-            model_kwargs["max_tokens"] = max_tokens
-        invoke_kwargs = model_kwargs  # ChatOpenAI handles these via invoke config
-
-    # Build config with Langfuse callback
-    config = {}
     session_id = get_session_id()
     handler = create_callback_handler(
         session_id=session_id or "no-session",
         trace_name=trace_name,
     )
+    lc_config: dict[str, Any] = {}
     if handler is not None:
-        config["callbacks"] = [handler]
-        # Pass session metadata
-        config["metadata"] = {"langfuse_session_id": session_id}
+        lc_config["callbacks"] = [handler]
+        lc_config["metadata"] = {"langfuse_session_id": session_id}
 
     try:
-        response = model.invoke(messages, config=config)
+        response = chat.invoke(messages, config=lc_config)
         content = response.content
-        log.debug("LangChain invoke success (trace=%s)", trace_name)
-        return content
+        log.debug("LangChain invoke success (trace=%s, model=%s)", trace_name, model_name)
+        return content if isinstance(content, str) else str(content)
     except Exception as e:
         log.warning("LangChain invoke failed: %s", e)
         return None

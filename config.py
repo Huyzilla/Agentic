@@ -44,13 +44,47 @@ def _load_yaml() -> dict:
 YAML_CFG = _load_yaml()
 
 # ---------------------------------------------------------------------------
-# LLM settings
+# LLM settings — reasoning chain (borderline verification)
+# ---------------------------------------------------------------------------
+_reasoning_cfg = YAML_CFG.get("reasoning", {})
+_primary = _reasoning_cfg.get("primary", {}) or {}
+_fb1 = _reasoning_cfg.get("fallback_1", {}) or {}
+_fb2 = _reasoning_cfg.get("fallback_2", {}) or {}
+
+def _reasoning_models_from_yaml() -> list[str]:
+    names = []
+    for block in (_primary, _fb1, _fb2):
+        m = block.get("model_name")
+        if m and m not in names:
+            names.append(m)
+    return names
+
+# If OPENROUTER_MODEL is set, use only that model for reasoning (backward compat)
+_env_override = os.getenv("OPENROUTER_MODEL", "").strip()
+REASONING_MODEL_SEQUENCE: list[str] = (
+    [_env_override] if _env_override else _reasoning_models_from_yaml()
+)
+REASONING_MODEL: str = REASONING_MODEL_SEQUENCE[0] if REASONING_MODEL_SEQUENCE else "google/gemini-2.5-flash"
+REASONING_MAX_TOKENS: int = int(_primary.get("max_tokens", 500))
+REASONING_TEMPERATURE: float = float(_primary.get("temperature", 0.1))
+
+# Persona LLM fallback (cheap model when code parser confidence is low)
+_extr = YAML_CFG.get("extraction_fallback", {}) or {}
+EXTRACTION_FALLBACK_MODEL: str = os.getenv(
+    "OPENROUTER_EXTRACTION_MODEL",
+    _extr.get("model_name", "google/gemini-2.5-flash-lite"),
+)
+EXTRACTION_MAX_TOKENS: int = int(_extr.get("max_tokens", 400))
+EXTRACTION_TEMPERATURE: float = float(_extr.get("temperature", 0.05))
+
+# ---------------------------------------------------------------------------
+# LLM settings — legacy / generic
 # ---------------------------------------------------------------------------
 OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "")
 LLM_ENABLED: bool = os.getenv("LLM_ENABLED", str(YAML_CFG.get("settings", {}).get("llm_enabled", True))).lower() in ("true", "1", "yes")
 
-LLM_DEFAULT_MODEL: str = YAML_CFG.get("default_model", {}).get("model_name", "google/gemini-2.5-flash-preview")
-LLM_FALLBACK_MODEL: str = YAML_CFG.get("fallback_model", {}).get("model_name", "google/gemini-2.0-flash-001")
+LLM_DEFAULT_MODEL: str = YAML_CFG.get("default_model", {}).get("model_name", "google/gemini-2.5-flash")
+LLM_FALLBACK_MODEL: str = YAML_CFG.get("fallback_model", {}).get("model_name", "deepseek/deepseek-chat")
 LLM_MAX_RPM: int = YAML_CFG.get("default_model", {}).get("max_rpm", 30)
 LLM_MAX_TOKENS: int = YAML_CFG.get("default_model", {}).get("max_tokens", 500)
 LLM_TEMPERATURE: float = YAML_CFG.get("default_model", {}).get("temperature", 0.1)
@@ -97,7 +131,8 @@ LANGFUSE_PUBLIC_KEY: str = os.getenv("LANGFUSE_PUBLIC_KEY", "")
 LANGFUSE_SECRET_KEY: str = os.getenv("LANGFUSE_SECRET_KEY", "")
 LANGFUSE_HOST: str = os.getenv("LANGFUSE_HOST", "https://challenges.reply.com/langfuse")
 TEAM_NAME: str = os.getenv("TEAM_NAME", "VNBrain2")
-OPENROUTER_MODEL: str = os.getenv("OPENROUTER_MODEL", LLM_DEFAULT_MODEL)
+# LangChain tracing adapter uses primary reasoning model (or env override)
+OPENROUTER_MODEL: str = os.getenv("OPENROUTER_MODEL", REASONING_MODEL)
 
 TRACING_ENABLED: bool = bool(LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY and LLM_ENABLED)
 

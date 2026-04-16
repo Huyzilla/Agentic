@@ -27,7 +27,8 @@ persistent back pain from driving and has started sleeping poorly.
 **Health behavior:** Irregular meals, heavy reliance on energy drinks. Mentioned back pain. Sleep issues.
 **Social pattern:** Previously active social life, now increasingly cancelling plans. Spending more time alone.
 """
-    profile = _heuristic_extract(persona_risk)
+    profile, conf = _heuristic_extract(persona_risk)
+    assert conf in ("high", "medium", "low")
 
     assert profile["health_vulnerability_level"] in ("moderate", "high"), \
         f"Expected moderate/high, got {profile['health_vulnerability_level']}"
@@ -54,7 +55,7 @@ health-conscious, and attends a morning fitness class twice a week.
 **Health behavior:** Active lifestyle. Gym-goer. No unusual medical patterns.
 **Social pattern:** Broad social and professional network. Frequent dining and networking events.
 """
-    profile = _heuristic_extract(persona_healthy)
+    profile, _conf = _heuristic_extract(persona_healthy)
     assert profile["health_vulnerability_level"] == "low", \
         f"Expected low, got {profile['health_vulnerability_level']}"
     assert profile["expected_mobility_level"] == "high"

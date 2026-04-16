@@ -18,10 +18,15 @@ from config import (
     LLM_ENABLED,
     ENABLE_LLM_VERIFIER,
     MAX_LLM_CALLS_PER_RUN,
+    REASONING_MAX_TOKENS,
+    REASONING_MODEL_SEQUENCE,
+    REASONING_TEMPERATURE,
     get_logger,
 )
+
 from llm import client as llm_client
 from llm.prompts import BORDERLINE_VERIFICATION
+from llm.schemas import VERIFIER_JSON_SCHEMA
 
 log = get_logger(__name__)
 
@@ -97,9 +102,11 @@ def verify_borderline_cases(
         response = llm_client.complete(
             prompt,
             system="You are a clinical decision-support assistant. Return only valid JSON.",
-            temperature=0.1,
-            max_tokens=300,
+            models=list(REASONING_MODEL_SEQUENCE),
+            temperature=REASONING_TEMPERATURE,
+            max_tokens=REASONING_MAX_TOKENS,
             trace_name="borderline-verification",
+            json_schema=VERIFIER_JSON_SCHEMA,
         )
         calls_made += 1
 
