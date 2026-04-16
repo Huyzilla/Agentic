@@ -42,6 +42,7 @@ from config import (
 )
 from data.loaders import load_level
 from data.joiner import join_citizen_data
+from data.audio_processor import process_and_append_sms
 from features.static_features import compute_static_features
 from features.temporal_features import compute_temporal_features
 from features.mobility_features import compute_mobility_features
@@ -132,6 +133,13 @@ def run_pipeline(
              "ON" if cfg.TRACING_ENABLED else "OFF",
              sid)
     log.info("=" * 70)
+
+    # ── Step 0: AUDIO — Transcribe audio & enrich SMS ─────────────────
+    audio_dir = data_dir / "audio"
+    if audio_dir.exists():
+        log.info("[Step 0] Processing audio files → SMS...")
+        n_new = process_and_append_sms(data_dir)
+        log.info("  Audio node: %d new SMS entries appended", n_new)
 
     # ── Step 1: OBSERVE — Load & join data ────────────────────────────
     log.info("[Step 1/10] Loading data...")

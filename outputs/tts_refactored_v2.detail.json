@@ -1,0 +1,1016 @@
+[
+  {
+    "transaction_id": "0c9b840e-5cda-440a-8d08-5f8cb74fe41c",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.963,
+    "risk_level": "critical",
+    "fraud_prediction": true,
+    "confidence": 0.963,
+    "reason_codes": [
+      "SUSPICIOUS_SMS_6H",
+      "SUSPICIOUS_DOMAIN",
+      "HIGH_PHISHING_72H",
+      "SUSP_X_PHISHING",
+      "LOCK_THREAT",
+      "SUSPICIOUS_SMS_24H",
+      "HIGH_PHISHING_SCORE",
+      "SUSPICIOUS_MSG_72H"
+    ],
+    "explanation": "Transaction preceded by suspicious message.",
+    "recommended_action": "block"
+  },
+  {
+    "transaction_id": "9d893a51-4843-47dc-b66e-1436341ff374",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.9317,
+    "risk_level": "critical",
+    "fraud_prediction": true,
+    "confidence": 0.9317,
+    "reason_codes": [
+      "SUSPICIOUS_DOMAIN",
+      "HIGH_PHISHING_72H",
+      "SUSP_X_PHISHING",
+      "LOCK_THREAT",
+      "SUSPICIOUS_SMS_24H",
+      "HIGH_PHISHING_SCORE",
+      "BRAND_IMPERSONATION",
+      "SUSPICIOUS_MSG_72H"
+    ],
+    "explanation": "Transaction preceded by suspicious message.",
+    "recommended_action": "block"
+  },
+  {
+    "transaction_id": "be65ac20-9102-4206-adba-b53380910ecf",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.6691,
+    "risk_level": "high",
+    "fraud_prediction": true,
+    "confidence": 0.6691,
+    "reason_codes": [
+      "POSSIBLE_TRIP_CONTEXT",
+      "SUSPICIOUS_DOMAIN",
+      "SUSP_X_PHISHING",
+      "SUSPICIOUS_SMS_24H",
+      "HIGH_PHISHING_SCORE",
+      "AMOUNT_ANOMALY",
+      "SUSPICIOUS_MSG_72H"
+    ],
+    "explanation": "Transaction preceded by suspicious message.",
+    "recommended_action": "hold"
+  },
+  {
+    "transaction_id": "44fdd50c-73f4-4f0d-8b03-0409ebd8890b",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.4513,
+    "risk_level": "medium",
+    "fraud_prediction": false,
+    "confidence": 0.4513,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY",
+      "NEW_RECIPIENT_HIGH_AMOUNT"
+    ],
+    "explanation": "Transaction new recipient, unusual amount.",
+    "recommended_action": "review"
+  },
+  {
+    "transaction_id": "b54bb23c-6703-4d7b-8149-411205534ef9",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.4396,
+    "risk_level": "medium",
+    "fraud_prediction": false,
+    "confidence": 0.4396,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY",
+      "NEW_RECIPIENT_HIGH_AMOUNT"
+    ],
+    "explanation": "Transaction new recipient, unusual amount.",
+    "recommended_action": "review"
+  },
+  {
+    "transaction_id": "fff9978c-8395-490a-95a1-8347bc751a2b",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.4394,
+    "risk_level": "medium",
+    "fraud_prediction": false,
+    "confidence": 0.4394,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY",
+      "NEW_RECIPIENT_HIGH_AMOUNT",
+      "AMOUNT_ANOMALY"
+    ],
+    "explanation": "Transaction new recipient, unusual amount.",
+    "recommended_action": "review"
+  },
+  {
+    "transaction_id": "1a02f1a5-2a7a-489f-8e43-cf6f4f8fe116",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.3428,
+    "risk_level": "medium",
+    "fraud_prediction": false,
+    "confidence": 0.3428,
+    "reason_codes": [
+      "POSSIBLE_TRIP_CONTEXT",
+      "SUSPICIOUS_MSG_7D",
+      "HIGH_PHISHING_72H",
+      "SUSPICIOUS_MSG_72H"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "review"
+  },
+  {
+    "transaction_id": "243504e1-f5a9-4ded-8262-d5b8a51cc1b9",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.2878,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7122,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "40d61e52-ee54-4aa0-a435-43bffce12aed",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.2796,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7204,
+    "reason_codes": [
+      "HIGH_PHISHING_72H",
+      "SUSPICIOUS_MSG_72H"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "0f400ab9-1f74-41ac-ba58-73d2aac629d4",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.2702,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7298,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "65eb47c9-3b12-40bc-b660-4a0f944fab22",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.2701,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7299,
+    "reason_codes": [
+      "HIGH_PHISHING_72H",
+      "SUSPICIOUS_MSG_72H"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "ed75ad30-d656-479b-9cca-06278aa87e62",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.2673,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7327,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "0d3ace95-9e82-41c7-a26b-203b8b792d24",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.2603,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7397,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "6650b3a2-f3e6-450a-80b6-5a54a14cbca8",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.2556,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7444,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "fce0c8bf-d8d8-4f3c-b29f-252867e15164",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.2556,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7444,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "1539373e-e909-4fcd-ba67-9f97ea4688bf",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.252,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.748,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "d4de1c65-dc9e-4172-a158-ce2db0d214e2",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.2442,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7558,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "5a3577a7-61e9-42b2-b8f1-a87d7e6fab4e",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.242,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.758,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "97c83f82-853e-4466-b4aa-7457625fa242",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.2397,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7603,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "255834d5-c7c9-4311-804f-5abe227dea1f",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.2387,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7613,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "60929f96-b7a3-476b-b1f8-9a60298bea98",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.2366,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7634,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "3b41422b-60f2-4d59-838b-de85b5f2f6c7",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.2346,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7654,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "6212031b-aec1-43fe-8818-a448e17e91eb",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.2331,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7669,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "1ad62197-c368-4a1f-8286-22a811f5291e",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.2317,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7683,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "02c1c8e3-b088-4958-a047-0d32beb78292",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.2286,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7714,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "ea8d19b0-8364-4f2e-93ef-43e511d9ca7b",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.227,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.773,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "97bd8902-d29a-4041-b7ec-d8f1456bef42",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.2227,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7773,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "4e53a923-af56-41e4-a804-67721ded06b7",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.2201,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7799,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "7af2c254-522a-46e5-b50a-030653b16f2a",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.2136,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7864,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "1ede528a-c212-4d30-8e62-e901ca537f83",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.2133,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7867,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "9bdb7dc1-1804-447d-8eb9-a4146f27cd6b",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.2106,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7894,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "6d85d330-aebe-4fd7-b6ee-e8b09640ab8e",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.2065,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7935,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "e6e1cc47-780e-40cc-9f3e-01ac239e0a87",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.2054,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7946,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "dcd4abb5-035a-42dc-b963-dd23a008eeaa",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.204,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.796,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "875367bb-b33a-40d4-bfed-7e9e0c5f6a46",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.2027,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.7973,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "f2798f49-f35c-4ecc-943e-30ee3d833c35",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.199,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.801,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "1ac1500c-78d7-4f3a-8daa-ecdb877b2bad",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.1984,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8016,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "1f219c1d-fd99-47d6-b097-44253f85accb",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.1982,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8018,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "52597177-e7c7-4bfd-9a18-eaa96db4123a",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.1943,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8057,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "139def3a-22bd-4465-90fa-d37d49f13070",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.1918,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8082,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY",
+      "AMOUNT_ANOMALY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "3ba7708b-367a-4637-9b52-d8fea85dc8e7",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.1896,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8104,
+    "reason_codes": [
+      "AMOUNT_ANOMALY"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "0fd6eeff-e363-4bc9-a099-8f70e73e9884",
+    "user_id": "IT90D8110289790688935324753197",
+    "risk_score": 0.1895,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8105,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "f8efb252-3303-4666-a1db-1633bcfab23e",
+    "user_id": "IT24Q9761542929117361438734311",
+    "risk_score": 0.1887,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8113,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY",
+      "AMOUNT_ANOMALY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "4af1fdf6-8b4e-4d2b-ab32-97e2cd197792",
+    "user_id": "IT94K6977238831108098344306373",
+    "risk_score": 0.1866,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8134,
+    "reason_codes": [
+      "HIGH_AMOUNT_VS_SALARY"
+    ],
+    "explanation": "Transaction unusual amount.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "7dc83725-605a-4fab-9e5a-017200a34b9a",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1799,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8201,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "eee4f7cb-10ba-4f01-8a43-37cc11c74371",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.178,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.822,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "45f793a8-8223-4e65-9b6b-fa1b0a62d4aa",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1677,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8323,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "7a010f53-8ad9-4b88-9bca-e93f6c705b62",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1663,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8337,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "c7491b59-9186-42c8-a930-1411b13dfe13",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.1649,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8351,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "07e4b774-7ea2-4ca0-bb9d-d1e95a728b03",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1615,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8385,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "32e73719-7b07-4c61-9fac-6c715c92ab1f",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.1606,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8394,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "ea9f3acb-d2af-4b42-8588-9a7eb7823137",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1605,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8395,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "d8711093-2453-4a74-8779-756014cc234d",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.1593,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8407,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "beaa4b03-0a2f-48a1-abb4-a5c7378ed046",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1579,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8421,
+    "reason_codes": [
+      "AMOUNT_ANOMALY"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "8d9ec706-bd91-4458-af02-4bc1166c943d",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.1575,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8425,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "a3ebbbea-d56c-4627-bf6e-3f9ead9a4125",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1557,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8443,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "a839c005-7c5c-4e2d-b8d2-f07e99d7aedf",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1549,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8451,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "95679cc6-814c-4fbe-86a3-b697b54f5d10",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.1502,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8498,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "6f3885cf-c26e-454d-aba8-f1be0222f75d",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.1502,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8498,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "a0ba62a7-9a03-47c1-9575-7c26b2da5f1b",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1493,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8507,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "97ede41a-a012-4c6e-aa31-ee9d6dc27c26",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1464,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8536,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "f187ddae-1a5d-4ff2-ad5a-565eae237d71",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1456,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8544,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "2f585191-4e73-4850-805c-b02167082198",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1438,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8562,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "2d22a0cd-8297-4d67-bd84-9e1ceaba5b10",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1432,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8568,
+    "reason_codes": [
+      "POSSIBLE_TRIP_CONTEXT",
+      "GEO_FAR_FROM_HOME",
+      "AMOUNT_ANOMALY"
+    ],
+    "explanation": "Transaction geographic anomaly.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "9bcef53d-137b-4b82-8fca-3ea5f9978a37",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.142,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.858,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "6669e8f8-212b-4e7a-9615-0e59f923a35c",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.1411,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8589,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "a9833409-4bb9-4764-b1c1-89521a636e36",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.139,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.861,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "6f075509-4fae-44d3-b958-a72e0d435435",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.138,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.862,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "dc26681a-fbb6-49bc-9481-9ae2996c93fb",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.1367,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8633,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "0ed77000-3456-4052-8c6e-0a66f94561ca",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1365,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8635,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "9d3e4492-2021-426c-bf3c-5193b2d7de87",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.134,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.866,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "a8df2827-5aa0-4831-8f92-b2093d62739d",
+    "user_id": "GB55A1899498623707047636913",
+    "risk_score": 0.133,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.867,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "5309f3e1-a29e-4533-a44b-d8d7da5f4597",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1329,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8671,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "c1ec5542-1bc7-49ba-a89c-4194f01d12c2",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.132,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.868,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "09e4d085-53f1-46c6-b28b-7d34dab52052",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1319,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8681,
+    "reason_codes": [],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "c1da1f34-1760-4841-966f-cbed3f255dfb",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1292,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8708,
+    "reason_codes": [
+      "AMOUNT_ANOMALY"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "8289782a-685b-45cd-b0a1-2caed460b686",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1203,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8797,
+    "reason_codes": [
+      "AMOUNT_ANOMALY"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "dd81e9f0-e9b6-4586-a9f4-79994d6b1f21",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1161,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8839,
+    "reason_codes": [
+      "POSSIBLE_TRIP_CONTEXT"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "00b11377-c3b6-484e-b70e-c7281fe51261",
+    "user_id": "DE41E6333599170389191000654",
+    "risk_score": 0.1135,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8865,
+    "reason_codes": [
+      "POSSIBLE_TRIP_CONTEXT"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  },
+  {
+    "transaction_id": "9caf7a6f-afa8-43a8-b0bb-8a81d16f8cc3",
+    "user_id": "FR85H4824371990132980420818",
+    "risk_score": 0.1103,
+    "risk_level": "low",
+    "fraud_prediction": false,
+    "confidence": 0.8897,
+    "reason_codes": [
+      "POSSIBLE_TRIP_CONTEXT",
+      "AMOUNT_ANOMALY"
+    ],
+    "explanation": "No significant risk indicators.",
+    "recommended_action": "allow"
+  }
+]

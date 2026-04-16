@@ -2,7 +2,7 @@
 # Reasoning chain: borderline verification tries primary, then fallback_1, then fallback_2
 reasoning:
   primary:
-    model_name: "google/gemini-2.5-pro"
+    model_name: "qwen/qwen-2.5-72b-instruct"
     max_tokens: 16384
     temperature: 0.1
   fallback_1:
@@ -62,7 +62,7 @@ phase2:
   enable_llm_verifier: true       # Use LLM for borderline verification
   enable_reflection_memory: true  # Persist reflection notes across runs
   borderline_margin: 0.15         # |score - threshold| <= margin → borderline
-  max_llm_calls_per_run: 20       # Hard cap on LLM calls per pipeline run
+  max_llm_calls_per_run: 200       # Hard cap on LLM calls per pipeline run
   llm_timeout_sec: 30
   llm_max_retries: 3
   persona_cache_file: "outputs/cache/persona_profiles.json"

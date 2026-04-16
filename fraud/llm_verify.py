@@ -107,8 +107,10 @@ def verify_borderline_transactions(
             }
         return results
 
+    total = len(cases)
     calls = 0
-    for txn, citizen, feats, hard_r, comp_r in cases:
+    for idx, (txn, citizen, feats, hard_r, comp_r) in enumerate(cases, 1):
+        log.info("LLM verify %d/%d  txn=%s", idx, total, txn.txn_id[:11])
         if calls >= cap:
             log.warning("LLM fraud verify cap reached (%d)", cap)
             results[txn.txn_id] = {

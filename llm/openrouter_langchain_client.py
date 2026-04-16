@@ -49,6 +49,7 @@ def invoke(
         "openai_api_base": "https://openrouter.ai/api/v1",
         "temperature": temp,
         "max_tokens": mt,
+        "request_timeout": 60,
     }
     if json_schema is not None:
         chat_kwargs["model_kwargs"] = {

@@ -8,4 +8,5 @@ pytest>=7.0
 langfuse>=3,<4
 langchain>=0.3
 langchain-openai>=0.3
+openai>=1.0
 ulid-py>=1.1

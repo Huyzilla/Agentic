@@ -35,8 +35,14 @@ from fraud.loaders import (
     load_transactions,
 )
 from fraud.llm_verify import verify_borderline_transactions
-from fraud.rules import burst_ecommerce_same_day, evaluate_hard_rules
-from fraud.scorer import composite_fraud_score, decide_from_score, is_borderline
+from fraud.rules import (
+    build_avg_amount_by_iban,
+    build_velocity_map,
+    burst_ecommerce_same_day,
+    evaluate_tier1,
+    evaluate_tier2,
+)
+from fraud.scorer import decide_from_tiered, is_borderline
 from fraud.schemas import Citizen, FraudScoreResult, Transaction
 
 log = get_logger(__name__)
@@ -171,37 +177,65 @@ def _run_fraud_pipeline_steps(
     if max_step < 5:
         return state
 
-    # ------------------------------------------------------------------ 5. RULES + composite SCORE
+    # ------------------------------------------------------------------ 5. RULES + TIERED SCORE
     burst_map = burst_ecommerce_same_day(transactions, citizens)
+    velocity_map = build_velocity_map(transactions, citizens)
+    avg_amount = build_avg_amount_by_iban(transactions, citizens)
+    known_ibans = set(citizens.keys())
     ordered = _sorted_txns(transactions)
     seen_recipients: Dict[str, set] = defaultdict(set)
     results: Dict[str, FraudScoreResult] = {}
 
     for t in ordered:
         c = citizen_for_transaction(t, citizens)
+
+        # R1 — IBAN mismatch: outgoing txn from unknown sender IBAN
+        if not c and not str(t.sender_id).startswith("EMP"):
+            if t.sender_iban and t.sender_iban not in known_ibans:
+                results[t.txn_id] = FraudScoreResult(
+                    txn_id=t.txn_id,
+                    fraud_score=1.0,
+                    flag=True,
+                    confidence="high",
+                    hard_rule=True,
+                    reasons=[f"[R1] sender IBAN {t.sender_iban[:15]}.. not in users.json"],
+                )
+                continue
+
         if not c:
             continue
+
         prior = sorted(seen_recipients[c.iban])
         ph_times = phishing_times_by_biotag.get(c.biotag, [])
+        pings = locations_by_biotag.get(c.biotag, [])
 
-        hard_hit, hard_reasons = evaluate_hard_rules(
-            t,
-            c,
-            ph_times,
-            prior,
+        # Tier 1 — auto-flag
+        tier1 = evaluate_tier1(t, c, known_ibans)
+
+        # Tier 2 — suspicious patterns
+        tier2 = evaluate_tier2(
+            t, c, ph_times, prior,
+            velocity_map, avg_amount, pings,
         )
-        if burst_map.get(t.txn_id):
-            hard_hit = True
-            hard_reasons.append("same-day e-commerce burst (2+)")
 
-        feats = feat_map.get(t.txn_id, {})
-        composite, comp_reasons = composite_fraud_score(feats)
-        res = decide_from_score(
+        # E-commerce burst adds a Tier-2 signal
+        if burst_map.get(t.txn_id):
+            tier2.append("[R5b] same-day e-commerce burst (2+ purchases)")
+
+        # Tier 3 context: phishing within 48h?
+        ts = parse_ts(t.timestamp)
+        phishing_48h = False
+        if ts and ph_times:
+            last_ph = max((p for p in ph_times if p <= ts), default=None)
+            if last_ph and (ts - last_ph).total_seconds() <= 48 * 3600:
+                phishing_48h = True
+
+        res = decide_from_tiered(
             t.txn_id,
-            composite,
-            hard_hit,
-            hard_reasons,
-            comp_reasons,
+            tier1,
+            tier2,
+            phishing_48h,
+            c.phishing_susceptibility,
         )
         results[t.txn_id] = res
         seen_recipients[c.iban].add(t.recipient_id)
